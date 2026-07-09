@@ -9,7 +9,7 @@ FPS = 60
 
 TITLE = "Dreamfall: Fractured Mind"
 
-TILE_SIZE = 32
+TILE_SIZE = 64
 
 PLAYER_SPEED = 4
 PLAYER_SIZE = 32

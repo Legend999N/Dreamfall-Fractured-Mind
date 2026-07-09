@@ -5,8 +5,8 @@ from settings import *
 class Player:
 
     def __init__(self):
-        self.x = WIDTH // 2
-        self.y = HEIGHT // 2
+        self.x = 100
+        self.y = 100
 
         self.size = PLAYER_SIZE
         self.speed = PLAYER_SPEED

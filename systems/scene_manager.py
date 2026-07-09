@@ -15,5 +15,6 @@ class SceneManager:
 
 
     def draw(self, screen):
+        screen.fill((10,10,20))
         if self.current_scene:
             self.current_scene.draw(screen)

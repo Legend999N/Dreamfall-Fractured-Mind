@@ -1,7 +1,8 @@
 import pygame
 
 from settings import *
-from entities.player import Player
+from systems.scene_manager import SceneManager
+from maps.bedroom import Bedroom
 
 
 pygame.init()
@@ -17,7 +18,15 @@ pygame.display.set_caption(TITLE)
 clock = pygame.time.Clock()
 
 
-player = Player()
+scene_manager = SceneManager()
+
+
+bedroom = Bedroom()
+
+
+scene_manager.change_scene(
+    bedroom
+)
 
 
 running = True
@@ -35,15 +44,10 @@ while running:
 
 
 
-    player.movement()
-    player.interact()
+    scene_manager.update()
 
 
-    # Background
-    screen.fill((10,10,20))
-
-
-    player.draw(screen)
+    scene_manager.draw(screen)
 
 
     pygame.display.update()

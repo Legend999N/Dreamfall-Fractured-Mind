@@ -36,6 +36,7 @@ while running:
 
 
     player.movement()
+    player.interact()
 
 
     # Background

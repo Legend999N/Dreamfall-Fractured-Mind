@@ -21,7 +21,7 @@ class Player:
         )
 
 
-    def movement(self):
+    def movement(self,tilemap):
 
         keys = pygame.key.get_pressed()
 
@@ -46,8 +46,19 @@ class Player:
             self.direction = "right"
 
 
-        self.rect.x += dx
-        self.rect.y += dy
+        new_rect = self.rect.copy()
+
+        new_rect.x += dx
+
+        if tilemap.is_walkable(new_rect.centerx, new_rect.centery):
+            self.rect.x = new_rect.x
+
+        new_rect = self.rect.copy()
+
+        new_rect.y += dy
+
+        if tilemap.is_walkable(new_rect.centerx, new_rect.centery):
+            self.rect.y = new_rect.y
 
         # Keep player within screen bounds
         if self.rect.left < 0:

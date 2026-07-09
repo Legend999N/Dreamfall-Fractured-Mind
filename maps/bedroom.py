@@ -35,7 +35,7 @@ class Bedroom(Scene):
 
     def update(self):
 
-        self.player.movement()
+        self.player.movement(self.map)
         self.player.interact()
         self.camera.update(
             self.player
@@ -43,31 +43,23 @@ class Bedroom(Scene):
 
 
     def draw(self, screen):
-       self.map.draw(
-           screen,
-           self.camera
-           )
-       player_position = self.camera.apply(
-           self.player.rect
-           )
-       pygame.draw.rect(
-           screen,
-           (220,220,255),
-           player_position
-           )
-        # Draw room title
 
-       font = pygame.font.Font(None, 50)
+        self.map.draw(screen, self.camera)
 
-       text = font.render(
+        font = pygame.font.Font(None, 50)
+
+        text = font.render(
             "Reality - Bedroom",
             True,
             (255,255,255)
         )
 
-       screen.blit(
-            text,
-            (400,100)
+        screen.blit(text, (400,100))
+
+        player_position = self.camera.apply(self.player.rect)
+
+        pygame.draw.rect(
+            screen,
+            (220,220,255),
+            player_position
         )
-        # Draw player
-       self.player.draw(screen)

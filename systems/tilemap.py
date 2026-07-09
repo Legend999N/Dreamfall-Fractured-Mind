@@ -8,6 +8,21 @@ class TileMap:
 
         self.map_data = map_data
 
+    def is_walkable(self, x, y):
+
+        col = int(x // TILE_SIZE)
+        row = int(y // TILE_SIZE)
+
+        if row < 0 or row >= len(self.map_data):
+            return False
+
+        if col < 0 or col >= len(self.map_data[0]):
+            return False
+
+        tile = self.map_data[row][col]
+
+        return tile != 1
+
 
     def draw(self, screen,camera):
 

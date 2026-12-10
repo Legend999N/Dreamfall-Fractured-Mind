@@ -1,89 +1,79 @@
+from pathlib import Path
+
 import pygame
-from settings import *
+
+from settings import PLAYER_SPEED
 
 
 class Player:
+    FRAME_WIDTH = 64
+    FRAME_HEIGHT = 80
 
-    def __init__(self):
-        self.x = 100
-        self.y = 100
-
-        self.size = PLAYER_SIZE
+    def __init__(self, position=(0, 0)):
         self.speed = PLAYER_SPEED
-
         self.direction = "down"
-
-        self.rect = pygame.Rect(
-            self.x,
-            self.y,
-            self.size,
-            self.size
+        # This rectangle is the grounded foot area; the sprite extends upward
+        # from it so movement remains precise while the character reads larger.
+        self.rect = pygame.Rect(position[0], position[1], 30, 20)
+        sprite_path = (
+            Path(__file__).resolve().parents[1]
+            / "assets" / "bedroom" / "iso" / "protagonist_walk.png"
         )
+        self.sprite = pygame.image.load(str(sprite_path)).convert_alpha()
+        self.frame = 0
+        self.animation_clock = 0
+        self.moving = False
+        self.shadow = pygame.Surface((42, 14), pygame.SRCALPHA)
+        pygame.draw.ellipse(self.shadow, (31, 23, 19, 104), self.shadow.get_rect())
 
-
-    def movement(self,tilemap):
-
+    def movement(self, tilemap):
         keys = pygame.key.get_pressed()
+        dx = int(keys[pygame.K_d] or keys[pygame.K_RIGHT]) - int(keys[pygame.K_a] or keys[pygame.K_LEFT])
+        dy = int(keys[pygame.K_s] or keys[pygame.K_DOWN]) - int(keys[pygame.K_w] or keys[pygame.K_UP])
+        self.moving = bool(dx or dy)
+        if dx and dy:
+            dx *= 0.7071
+            dy *= 0.7071
+        if dx:
+            self.direction = "right" if dx > 0 else "left"
+        elif dy:
+            self.direction = "down" if dy > 0 else "up"
 
-        dx = 0
-        dy = 0
+        candidate = self.rect.copy()
+        candidate.x += round(dx * self.speed)
+        if tilemap.is_walkable(candidate):
+            self.rect.x = candidate.x
+        candidate = self.rect.copy()
+        candidate.y += round(dy * self.speed)
+        if tilemap.is_walkable(candidate):
+            self.rect.y = candidate.y
 
+        if self.moving:
+            self.animation_clock += 1
+            if self.animation_clock >= 8:
+                self.frame = (self.frame + 1) % 4
+                self.animation_clock = 0
+        else:
+            self.frame = 0
+            self.animation_clock = 0
 
-        if keys[pygame.K_w]:
-            dy = -self.speed
-            self.direction = "up"
-
-        elif keys[pygame.K_s]:
-            dy = self.speed
-            self.direction = "down"
-
-        elif keys[pygame.K_a]:
-            dx = -self.speed
-            self.direction = "left"
-
-        elif keys[pygame.K_d]:
-            dx = self.speed
-            self.direction = "right"
-
-
-        new_rect = self.rect.copy()
-
-        new_rect.x += dx
-
-        if tilemap.is_walkable(new_rect.centerx, new_rect.centery):
-            self.rect.x = new_rect.x
-
-        new_rect = self.rect.copy()
-
-        new_rect.y += dy
-
-        if tilemap.is_walkable(new_rect.centerx, new_rect.centery):
-            self.rect.y = new_rect.y
-
-        # Keep player within screen bounds
-        if self.rect.left < 0:
-            self.rect.left = 0
-        
-        if self.rect.right > WIDTH:
-            self.rect.right = WIDTH
-        
-        if self.rect.top < 0:
-            self.rect.top = 0
-        
-        if self.rect.bottom > HEIGHT:
-            self.rect.bottom = HEIGHT
-    def interact(self):
-
-        keys = pygame.key.get_pressed()
-
-        if keys[pygame.K_e]:
-            print("Interactiion triggered!")
-
-
-    def draw(self, screen):
-
-        pygame.draw.rect(
-            screen,
-            (220,220,255),
-            self.rect
+    def draw(self, screen, camera):
+        row = {"down": 0, "left": 1, "right": 2, "up": 3}[self.direction]
+        source = pygame.Rect(
+            self.frame * self.FRAME_WIDTH,
+            row * self.FRAME_HEIGHT,
+            self.FRAME_WIDTH,
+            self.FRAME_HEIGHT,
+        )
+        frame = self.sprite.subsurface(source)
+        screen.blit(
+            self.shadow,
+            (self.rect.centerx - 21 - int(camera.offset.x), self.rect.bottom - 8 - int(camera.offset.y)),
+        )
+        screen.blit(
+            frame,
+            (
+                self.rect.centerx - self.FRAME_WIDTH // 2 - int(camera.offset.x),
+                self.rect.bottom - self.FRAME_HEIGHT + 1 - int(camera.offset.y),
+            ),
         )

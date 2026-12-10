@@ -11,15 +11,16 @@ class Camera:
         self.height = height
 
 
-    def update(self, target):
+    def update(self, target, world_width=None, world_height=None):
 
-        self.offset.x = (
-            target.rect.centerx - self.width // 2
-        )
-
-        self.offset.y = (
-            target.rect.centery - self.height // 2
-        )
+        offset_x = max(0, target.rect.centerx - self.width // 2)
+        offset_y = max(0, target.rect.centery - self.height // 2)
+        if world_width is not None:
+            offset_x = min(offset_x, max(0, world_width - self.width))
+        if world_height is not None:
+            offset_y = min(offset_y, max(0, world_height - self.height))
+        self.offset.x = offset_x
+        self.offset.y = offset_y
 
 
     def apply(self, entity_rect):

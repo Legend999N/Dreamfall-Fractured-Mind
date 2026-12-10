@@ -1,100 +1,108 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="1">
- <tileset firstgid="1" source="../assets/tiles/Dreamfall.tsx"/>
- <layer id="6" name="floor" width="20" height="15">
-  <data encoding="csv">
-10,10,10,10,10,10,2,1,2,1,1,1,2,9,2,9,2,9,9,9,
-10,10,10,10,10,10,9,2,2,2,2,2,9,9,9,9,9,9,9,9,
-10,9,10,10,2,2,2,2,2,2,10,2,9,9,9,2,9,9,9,9,
-10,1,1,10,2,2,1,2,2,2,2,10,9,9,10,2,9,1,10,9,
-9,2,1,2,2,2,2,1,10,10,10,10,1,1,9,1,9,2,1,9,
-2,2,2,2,2,2,2,10,10,2,2,2,10,2,1,9,9,10,9,9,
-10,2,2,2,10,10,10,10,2,10,10,10,1,2,1,1,1,1,9,9,
-9,2,9,10,10,1,1,1,10,10,1,1,1,1,1,1,2,9,9,10,
-9,2,9,1,1,1,9,9,9,9,1,1,1,1,1,1,2,9,10,2,
-10,2,9,1,1,1,1,1,9,9,9,9,9,9,1,2,9,9,10,10,
-2,9,9,1,1,9,9,1,9,9,9,9,9,9,1,2,9,10,2,10,
-10,2,9,9,1,9,1,1,9,1,10,2,2,2,10,1,9,9,2,10,
-2,2,9,9,9,9,9,9,1,10,2,10,10,1,1,1,10,9,2,10,
-9,9,9,9,9,2,9,9,9,9,9,9,10,10,10,10,2,9,1,1,
-9,10,9,10,9,9,9,10,2,10,2,10,9,9,9,9,9,9,1,1
-</data>
- </layer>
- <layer id="5" name="walls" width="20" height="15">
-  <data encoding="csv">
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-</data>
- </layer>
- <layer id="2" name="Rug" width="20" height="15">
-  <data encoding="csv">
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-</data>
- </layer>
- <objectgroup id="4" name="Furniture"/>
- <layer id="3" name="Decoration" width="20" height="15">
-  <data encoding="csv">
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-</data>
- </layer>
- <layer id="1" name="Collision" width="20" height="15">
-  <data encoding="csv">
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-</data>
- </layer>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="109">
+ <properties><property name="walkable_polygon" value="-100,340;640,128;1380,340;1380,550;1050,704;230,704;-100,550"/></properties>
+ <imagelayer id="1" name="Room Art" offsetx="0" offsety="0"><image source="../assets/bedroom/iso/room_backdrop.png" width="1280" height="736"/></imagelayer>
+ <layer id="2" name="Floor" width="40" height="23"><data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ </data></layer>
+ <layer id="3" name="Wall Kit" width="40" height="23"><data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ </data></layer>
+ <layer id="4" name="Collision" width="40" height="23" visible="0"><data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1
+1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+ </data></layer>
+ <objectgroup id="5" name="Bedroom Props">
+  <object id="1" name="rug" x="460" y="400" width="320" height="190"><properties><property name="asset" value="../assets/bedroom/iso/rug.png"/><property name="kind" value="rug"/><property name="render_layer" value="rug"/></properties><image source="../assets/bedroom/iso/rug.png" width="320" height="190"/></object>
+  <object id="2" name="window" x="198" y="111" width="150" height="98"><properties><property name="asset" value="../assets/bedroom/iso/window.png"/><property name="kind" value="window"/><property name="render_layer" value="wall"/><property name="interaction" value="Pale morning light spills across the floor."/></properties><image source="../assets/bedroom/iso/window.png" width="150" height="98"/></object>
+  <object id="3" name="picture_frame" x="795" y="57" width="100" height="88"><properties><property name="asset" value="../assets/bedroom/iso/picture_frame.png"/><property name="kind" value="picture_frame"/><property name="render_layer" value="wall"/><property name="interaction" value="A little picture you don't remember taking."/></properties><image source="../assets/bedroom/iso/picture_frame.png" width="100" height="88"/></object>
+  <object id="4" name="mirror" x="8" y="190" width="76" height="112"><properties><property name="asset" value="../assets/bedroom/iso/mirror.png"/><property name="kind" value="mirror"/><property name="render_layer" value="wall"/><property name="interaction" value="You look more tired than you expected."/></properties><image source="../assets/bedroom/iso/mirror.png" width="76" height="112"/></object>
+  <object id="5" name="bed" x="50" y="286" width="260" height="224"><properties><property name="asset" value="../assets/bedroom/iso/bed.png"/><property name="kind" value="bed"/><property name="render_layer" value="furniture"/><property name="interaction" value="The sheets are still warm. The alarm says 7:14."/></properties><image source="../assets/bedroom/iso/bed.png" width="260" height="224"/></object>
+  <object id="6" name="nightstand" x="260" y="353" width="112" height="106"><properties><property name="asset" value="../assets/bedroom/iso/nightstand.png"/><property name="kind" value="nightstand"/><property name="render_layer" value="furniture"/><property name="interaction" value="A drawer is half open. There is nothing inside."/></properties><image source="../assets/bedroom/iso/nightstand.png" width="112" height="106"/></object>
+  <object id="7" name="desk" x="815" y="330" width="230" height="162"><properties><property name="asset" value="../assets/bedroom/iso/desk.png"/><property name="kind" value="desk"/><property name="render_layer" value="furniture"/><property name="interaction" value="Your notebook is open beside a quiet computer."/></properties><image source="../assets/bedroom/iso/desk.png" width="230" height="162"/></object>
+  <object id="8" name="chair" x="792" y="420" width="120" height="136"><properties><property name="asset" value="../assets/bedroom/iso/chair.png"/><property name="kind" value="chair"/><property name="render_layer" value="furniture"/><property name="interaction" value="The chair is slightly out of place."/></properties><image source="../assets/bedroom/iso/chair.png" width="120" height="136"/></object>
+  <object id="9" name="bookshelf" x="1020" y="204" width="180" height="208"><properties><property name="asset" value="../assets/bedroom/iso/bookshelf.png"/><property name="kind" value="bookshelf"/><property name="render_layer" value="furniture"/><property name="interaction" value="A row of familiar titles. One space is empty."/></properties><image source="../assets/bedroom/iso/bookshelf.png" width="180" height="208"/></object>
+  <object id="10" name="plant" x="585" y="250" width="96" height="136"><properties><property name="asset" value="../assets/bedroom/iso/plant.png"/><property name="kind" value="plant"/><property name="render_layer" value="furniture"/><property name="interaction" value="The leaves turn toward the morning sun."/></properties><image source="../assets/bedroom/iso/plant.png" width="96" height="136"/></object>
+  <object id="11" name="wardrobe" x="1090" y="307" width="164" height="222"><properties><property name="asset" value="../assets/bedroom/iso/wardrobe.png"/><property name="kind" value="wardrobe"/><property name="render_layer" value="furniture"/><property name="interaction" value="The wardrobe door is closed."/></properties><image source="../assets/bedroom/iso/wardrobe.png" width="164" height="222"/></object>
+  <object id="12" name="entrance_carpet" x="520" y="585" width="240" height="116"><properties><property name="asset" value="../assets/bedroom/iso/entrance_carpet.png"/><property name="kind" value="entrance_carpet"/><property name="render_layer" value="rug"/></properties><image source="../assets/bedroom/iso/entrance_carpet.png" width="240" height="116"/></object>
+  <object id="13" name="slippers" x="294" y="467" width="60" height="34"><properties><property name="asset" value="../assets/bedroom/iso/slippers.png"/><property name="kind" value="slippers"/><property name="render_layer" value="furniture"/><property name="interaction" value="One slipper is turned toward the bed."/></properties><image source="../assets/bedroom/iso/slippers.png" width="60" height="34"/></object>
+  <object id="14" name="alarm_clock" x="291" y="342" width="44" height="40"><properties><property name="asset" value="../assets/bedroom/iso/alarm_clock.png"/><property name="kind" value="alarm_clock"/><property name="render_layer" value="detail"/><property name="interaction" value="7:14 AM. The alarm never went off."/></properties><image source="../assets/bedroom/iso/alarm_clock.png" width="44" height="40"/></object>
+  <object id="15" name="open_notebook" x="883" y="369" width="88" height="52"><properties><property name="asset" value="../assets/bedroom/iso/open_notebook.png"/><property name="kind" value="open_notebook"/><property name="render_layer" value="detail"/><property name="interaction" value="The last page is blank except for your name."/></properties><image source="../assets/bedroom/iso/open_notebook.png" width="88" height="52"/></object>
+  <object id="16" name="lamp" x="289" y="320" width="48" height="72"><properties><property name="asset" value="../assets/bedroom/iso/lamp.png"/><property name="kind" value="lamp"/><property name="render_layer" value="detail"/><property name="interaction" value="The bedside lamp is still warm to the touch."/></properties><image source="../assets/bedroom/iso/lamp.png" width="48" height="72"/></object>
+ </objectgroup>
+ <objectgroup id="6" name="Furniture Collision">
+  <object id="101" name="bed_collision" x="84" y="441" width="184" height="48"/>
+  <object id="102" name="nightstand_collision" x="276" y="415" width="70" height="31"/>
+  <object id="103" name="desk_collision" x="850" y="438" width="158" height="44"/>
+  <object id="104" name="chair_collision" x="814" y="510" width="82" height="36"/>
+  <object id="105" name="bookshelf_collision" x="1039" y="366" width="145" height="42"/>
+  <object id="106" name="plant_collision" x="604" y="360" width="55" height="23"/>
+  <object id="107" name="wardrobe_collision" x="1108" y="475" width="128" height="43"/>
+  <object id="108" name="slippers_collision" x="299" y="489" width="48" height="12"/>
+ </objectgroup>
 </map>

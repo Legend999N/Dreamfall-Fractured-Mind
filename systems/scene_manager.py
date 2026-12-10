@@ -9,9 +9,9 @@ class SceneManager:
         self.current_scene.start()
 
 
-    def update(self):
+    def update(self, events=None):
         if self.current_scene:
-            self.current_scene.update()
+            self.current_scene.update(events)
 
 
     def draw(self, screen):

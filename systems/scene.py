@@ -4,7 +4,7 @@ class Scene:
         pass
 
 
-    def update(self):
+    def update(self, events=None):
         pass
 
 

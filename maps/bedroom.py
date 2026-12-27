@@ -1,9 +1,10 @@
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 import pygame
 
 from entities.player import Player
-from settings import HEIGHT, WIDTH
+from settings import HEIGHT, INTERACTION_KEY, WIDTH
 from systems.camera import Camera
 from systems.scene import Scene
 from systems.tilemap import TileMap, TiledTileMap
@@ -14,22 +15,39 @@ ART = Path(__file__).resolve().parents[1] / "assets" / "bedroom"
 
 class Bedroom(Scene):
     USE_PYTHON_FALLBACK = False
+    PARTIAL_OCCLUSION_PROPS = {"bed", "desk", "bookshelf"}
 
     def start(self):
         if self.USE_PYTHON_FALLBACK:
             self._load_python_fallback()
+            self.player_spawn = (207, 268)
+            self.player_sprite_path = None
+            self.player_collision_size = (30, 20)
+            self.proposed_wake_spawn = None
         else:
             self._load_tiled_room()
-        self.player = Player((207, 268))
-        self.camera = Camera(WIDTH, HEIGHT)
+        self.player = Player(
+            self.player_spawn,
+            sprite_path=self.player_sprite_path,
+            collision_size=self.player_collision_size,
+        )
+        vertical_crop = max(0, (self.map.height - HEIGHT) // 2) if not self.USE_PYTHON_FALLBACK else 0
+        self.camera = Camera(
+            WIDTH,
+            HEIGHT,
+            fixed_offset=(0, vertical_crop) if not self.USE_PYTHON_FALLBACK else None,
+        )
         self.shadow_cache = {}
         self.painting_open = False
         painting = next((prop for prop in self.props if prop["kind"] == "picture_frame"), None)
         self.painting_image = painting["image"] if painting else None
-        self.painting_preview = (
-            pygame.transform.scale(self.painting_image, (224, 224))
-            if self.painting_image else None
-        )
+        zoom_path = ART / "sprites" / "picture_frame_zoom.png"
+        if not self.USE_PYTHON_FALLBACK and zoom_path.is_file():
+            self.painting_preview = pygame.image.load(str(zoom_path)).convert_alpha()
+        elif self.painting_image:
+            self.painting_preview = pygame.transform.scale(self.painting_image, (224, 224))
+        else:
+            self.painting_preview = None
         self.painting_message = painting["message"] if painting else ""
         self.painting_overlay = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
         self.painting_overlay.fill((15, 17, 24, 178))
@@ -47,8 +65,24 @@ class Bedroom(Scene):
         self.map = TileMap(self.room_tiles, solids)
 
     def _load_tiled_room(self):
-        map_path = Path(__file__).resolve().with_name("bedroom.tmx")
+        map_path = Path(__file__).resolve().with_name("bedroom_candidate_v5.tmx")
         self.map = TiledTileMap(map_path)
+        if self.map.player_spawn_layer is None:
+            raise ValueError("Active bedroom map is missing the Player Spawn layer")
+        spawn_objects = {obj.name: obj for obj in self.map.player_spawn_layer}
+        if "player_spawn" not in spawn_objects:
+            raise ValueError("Active bedroom map is missing the authoritative player_spawn object")
+        spawn_object = spawn_objects["player_spawn"]
+        self.player_spawn = (round(spawn_object.x), round(spawn_object.y))
+        self.player_sprite_path = self.map.resolve_asset_path(spawn_object.properties["asset"])
+        self.player_collision_size = (
+            int(spawn_object.properties.get("collision_width", 30)),
+            int(spawn_object.properties.get("collision_height", 20)),
+        )
+        self.proposed_wake_spawn = (
+            (round(spawn_objects["proposed_wake_spawn"].x), round(spawn_objects["proposed_wake_spawn"].y))
+            if "proposed_wake_spawn" in spawn_objects else None
+        )
         collision_by_name = {
             obj.name: pygame.Rect(round(obj.x), round(obj.y), round(obj.width), round(obj.height))
             for obj in self.map.furniture_collision_layer
@@ -63,6 +97,7 @@ class Bedroom(Scene):
         }
         wall_props = {"window", "picture_frame", "mirror"}
         detail_props = {"alarm_clock", "open_notebook", "lamp"}
+        existing_messages = self._existing_interaction_messages()
 
         self.props = []
         for tiled_object in self.map.prop_layer:
@@ -71,26 +106,82 @@ class Bedroom(Scene):
             size = (round(tiled_object.width), round(tiled_object.height))
             if image.get_size() != size:
                 image = pygame.transform.scale(image, size)
+            rect = pygame.Rect(
+                round(tiled_object.x),
+                round(tiled_object.y),
+                round(tiled_object.width),
+                round(tiled_object.height),
+            )
+            solid = collision_by_name.get(f"{kind}_collision")
+            split_y = None
+            if kind in self.PARTIAL_OCCLUSION_PROPS and solid:
+                split_y = solid.top - rect.top
+                if not 0 < split_y < rect.height:
+                    raise ValueError(f"Invalid occlusion split for {kind!r}: {split_y}")
+
+            opaque = image.get_bounding_rect()
+            opaque_rect = (
+                opaque.move(rect.x, rect.y) if opaque.width > 0 and opaque.height > 0 else rect.copy()
+            )
             prop = {
                 "kind": kind,
                 "name": display_names.get(kind, kind.replace("_", " ").title()),
                 "image": image,
-                "rect": pygame.Rect(
-                    round(tiled_object.x),
-                    round(tiled_object.y),
-                    round(tiled_object.width),
-                    round(tiled_object.height),
-                ),
-                "message": tiled_object.properties.get("interaction"),
-                "solid": collision_by_name.get(f"{kind}_collision"),
+                "rect": rect,
+                "opaque_rect": opaque_rect,
+                "message": tiled_object.properties.get("interaction") or existing_messages.get(kind),
+                "solid": solid,
                 "layer": tiled_object.properties.get("render_layer") or (
                     "rug" if kind in {"rug", "entrance_carpet"}
                     else "wall" if kind in wall_props
                     else "detail" if kind in detail_props
                     else "furniture"
                 ),
+                "depth_sort_y": int(
+                    tiled_object.properties.get("depth_sort_y", round(tiled_object.y + tiled_object.height))
+                ),
+                "occlusion_split_y": split_y,
             }
+            if split_y is not None:
+                prop["occlusion_slices"] = {
+                    "rear": {
+                        "image": image.subsurface((0, 0, rect.width, split_y)),
+                        "rect": pygame.Rect(rect.x, rect.y, rect.width, split_y),
+                    },
+                    "foreground": {
+                        "image": image.subsurface((0, split_y, rect.width, rect.height - split_y)),
+                        "rect": pygame.Rect(
+                            rect.x, rect.y + split_y, rect.width, rect.height - split_y
+                        ),
+                    },
+                }
             self.props.append(prop)
+
+    @staticmethod
+    def _existing_interaction_messages():
+        """Reuse the established bedroom interaction text for candidate props."""
+        legacy_map = Path(__file__).resolve().with_name("bedroom.tmx")
+        root = ET.parse(legacy_map).getroot()
+        prop_group = next(
+            (group for group in root.findall("objectgroup") if group.get("name") == "Bedroom Props"),
+            None,
+        )
+        if prop_group is None:
+            return {}
+        messages = {}
+        for obj in prop_group.findall("object"):
+            kind = obj.get("name")
+            interaction = next(
+                (
+                    prop.get("value")
+                    for prop in obj.findall("./properties/property")
+                    if prop.get("name") == "interaction"
+                ),
+                None,
+            )
+            if interaction:
+                messages[kind] = interaction
+        return messages
 
     @staticmethod
     def _room_layout():
@@ -121,11 +212,17 @@ class Bedroom(Scene):
             image = sprite(name)
             if scale:
                 image = pygame.transform.scale(image, scale)
+            rect = pygame.Rect(x, y, image.get_width(), image.get_height())
+            opaque = image.get_bounding_rect()
+            opaque_rect = (
+                opaque.move(rect.x, rect.y) if opaque.width > 0 and opaque.height > 0 else rect.copy()
+            )
             return {
                 "kind": kind or name,
                 "name": label or name.replace("_", " ").title(),
                 "image": image,
-                "rect": pygame.Rect(x, y, image.get_width(), image.get_height()),
+                "rect": rect,
+                "opaque_rect": opaque_rect,
                 "message": message,
                 "solid": pygame.Rect(solid) if solid else None,
                 "layer": layer,
@@ -150,21 +247,87 @@ class Bedroom(Scene):
             item("lamp", 235, 96, "Bedside lamp", "The bedside lamp is still warm to the touch.", layer="detail"),
         ]
 
+    @staticmethod
+    def _rect_distance(a, b):
+        dx = max(0, a.left - b.right, b.left - a.right)
+        dy = max(0, a.top - b.bottom, b.top - a.bottom)
+        return (dx * dx + dy * dy) ** 0.5
+
     def _find_nearby_prop(self):
-        reach = self.player.rect.inflate(104, 92)
-        candidates = [prop for prop in self.props if prop.get("message") and reach.colliderect(prop["rect"])]
+        facing_vectors = {
+            "up": (0, -1),
+            "down": (0, 1),
+            "left": (-1, 0),
+            "right": (1, 0),
+        }
+        fx, fy = facing_vectors.get(self.player.direction, (0, 1))
+        # Forward-biased proximity box (GBA RPG feel): keeps the initial spawn
+        # quiet while facing down and lets players target what they face.
+        reach = self.player.rect.move(fx * 12, fy * 12).inflate(24, 24)
+
+        # The wall-mounted picture sits above the blocked bed headboard, so keep
+        # an upward/side reach margin allowing inspection from the walkable
+        # corridor beside the bed without climbing onto the pillow.
+        picture = next((prop for prop in self.props if prop["kind"] == "picture_frame"), None)
+        if picture and picture.get("message"):
+            picture_reach = self.player.rect.inflate(48, 48)
+            picture_reach.top -= 40
+            picture_reach.height += 40
+            picture_reach.left -= 12
+            picture_reach.width += 24
+            if picture_reach.colliderect(picture.get("opaque_rect", picture["rect"])):
+                return picture
+
+        candidates = []
+        for prop in self.props:
+            if not prop.get("message"):
+                continue
+            target = prop.get("opaque_rect", prop["rect"])
+            if prop["layer"] == "detail":
+                # Small tabletop props sit atop solid furniture. Check their
+                # horizontal/vertical zone from the furniture edge so players can
+                # still inspect the notebook, lamp, and alarm clock directly.
+                probe = reach.inflate(18, 84)
+                if not probe.colliderect(target):
+                    continue
+                if abs(self.player.rect.centerx - target.centerx) <= 22:
+                    edge_dist = -4.0 if prop["kind"] != "open_notebook" else (
+                        4.0 if 96 <= self.player.rect.centerx <= 148 else -4.0
+                    )
+                else:
+                    edge_dist = self._rect_distance(self.player.rect, target) + 12.0
+            else:
+                if not reach.colliderect(target):
+                    continue
+                anchor = prop["solid"] or target
+                edge_dist = self._rect_distance(self.player.rect, anchor)
+
+            anchor = prop["solid"] or target
+            vx = anchor.centerx - self.player.rect.centerx
+            vy = anchor.centery - self.player.rect.centery
+            length = max(1.0, (vx * vx + vy * vy) ** 0.5)
+            alignment = (vx * fx + vy * fy) / length
+            facing_bonus = -10.0 if alignment > 0.3 else (8.0 if alignment < -0.25 else 0.0)
+            score = edge_dist + facing_bonus
+            candidates.append((score, edge_dist, prop))
+
         if not candidates:
             return None
-        return min(
-            candidates,
-            key=lambda prop: abs(prop["rect"].centerx - self.player.rect.centerx)
-            + abs(prop["rect"].centery - self.player.rect.centery),
-        )
+        return min(candidates, key=lambda entry: (entry[0], entry[1]))[2]
+
+    def handle_escape(self):
+        if self.painting_open:
+            self.painting_open = False
+            return True
+        return False
 
     def update(self, events=None):
         events = events or ()
         if self.painting_open:
-            if any(event.type == pygame.KEYDOWN and event.key == pygame.K_e for event in events):
+            if any(
+                event.type == pygame.KEYDOWN and event.key in (INTERACTION_KEY, pygame.K_ESCAPE)
+                for event in events
+            ):
                 self.painting_open = False
             return
 
@@ -174,7 +337,7 @@ class Bedroom(Scene):
         if self.notice_frames:
             self.notice_frames -= 1
         for event in events:
-            if event.type == pygame.KEYDOWN and event.key == pygame.K_e:
+            if event.type == pygame.KEYDOWN and event.key == INTERACTION_KEY:
                 if self.nearby and self.nearby["kind"] == "picture_frame":
                     self.painting_open = True
                     self.notice = self.painting_message
@@ -188,39 +351,63 @@ class Bedroom(Scene):
         self.map.draw(screen, self.camera)
         for prop in self.props:
             if prop["layer"] in ("wall", "rug"):
-                if prop["kind"] == "entrance_carpet":
-                    self._draw_ground_shadow(screen, prop)
                 self._draw_prop(screen, prop)
 
-        actors = [prop for prop in self.props if prop["layer"] == "furniture"]
-        actors.append({"layer": "player", "rect": pygame.Rect(0, 0, 1, self.player.rect.bottom), "image": None})
-        actors.sort(key=lambda actor: actor["rect"].bottom)
+        furniture_props = [prop for prop in self.props if prop["layer"] == "furniture"]
+        split_props = [prop for prop in furniture_props if prop.get("occlusion_slices")]
+
+        # Keep the rear of tall furniture behind actors. Its lower foreground
+        # section remains in the foot-depth-sorted actor list below.
+        for prop in split_props:
+            self._draw_ground_shadow(screen, prop)
+            self._draw_prop_slice(screen, prop, "rear")
+
+        actors = []
+        for prop in furniture_props:
+            if prop.get("occlusion_slices"):
+                foreground = prop["occlusion_slices"]["foreground"]
+                actors.append({
+                    **prop,
+                    **foreground,
+                    "render_part": "foreground",
+                    "sort_y": prop.get("depth_sort_y", prop["rect"].bottom),
+                })
+            else:
+                actors.append({
+                    **prop,
+                    "sort_y": prop.get("depth_sort_y", prop["rect"].bottom),
+                })
+        actors.append({"layer": "player", "sort_y": self.player.rect.bottom, "image": None})
+        actors.sort(key=lambda actor: actor["sort_y"])
         for actor in actors:
             if actor["layer"] == "player":
                 self.player.draw(screen, self.camera)
             else:
-                self._draw_ground_shadow(screen, actor)
+                if actor.get("render_part") != "foreground":
+                    self._draw_ground_shadow(screen, actor)
                 self._draw_prop(screen, actor)
 
         for prop in self.props:
             if prop["layer"] == "detail":
                 self._draw_prop(screen, prop)
 
-        self._draw_hud(screen)
+        self._draw_hud(screen, show_message_panel=not self.painting_open)
         if self.painting_open:
             self._draw_painting_window(screen)
 
     def _draw_ground_shadow(self, screen, prop):
-        rect = prop["rect"]
-        width = max(24, min(150, int(rect.width * 0.78)))
-        height = max(8, min(16, width // 9))
+        # Anchor subtle contact shadows tightly beneath actual opaque pixels
+        # rather than padded canvas bottoms so furniture never looks floating.
+        anchor = prop.get("opaque_rect", prop["rect"])
+        width = max(24, min(142, int(anchor.width * 0.90)))
+        height = max(6, min(10, width // 14))
         size = (width, height)
         if size not in self.shadow_cache:
             shadow = pygame.Surface(size, pygame.SRCALPHA)
-            pygame.draw.ellipse(shadow, (32, 23, 18, 76), shadow.get_rect())
+            pygame.draw.ellipse(shadow, (32, 23, 18, 56), shadow.get_rect())
             self.shadow_cache[size] = shadow
-        x = rect.centerx - width // 2 - int(self.camera.offset.x)
-        y = rect.bottom - height // 2 - int(self.camera.offset.y)
+        x = anchor.centerx - width // 2 - int(self.camera.offset.x)
+        y = anchor.bottom - height // 2 + 1 - int(self.camera.offset.y)
         screen.blit(self.shadow_cache[size], (x, y))
 
     def _draw_painting_window(self, screen):
@@ -240,14 +427,18 @@ class Bedroom(Scene):
 
         message = self.font.render(self.painting_message, False, (242, 232, 213))
         screen.blit(message, (panel.centerx - message.get_width() // 2, panel.y + 280))
-        close_hint = self.small_caps_font.render("E  /  CLOSE", False, (226, 185, 111))
+        close_hint = self.small_caps_font.render("E / ESC   CLOSE", False, (226, 185, 111))
         screen.blit(close_hint, (panel.centerx - close_hint.get_width() // 2, panel.bottom - 30))
 
     def _draw_prop(self, screen, prop):
         rect = prop["rect"].move(-int(self.camera.offset.x), -int(self.camera.offset.y))
         screen.blit(prop["image"], rect.topleft)
 
-    def _draw_hud(self, screen):
+    def _draw_prop_slice(self, screen, prop, part):
+        image_and_rect = prop["occlusion_slices"][part]
+        self._draw_prop(screen, {**prop, **image_and_rect, "render_part": part})
+
+    def _draw_hud(self, screen, show_message_panel=True):
         self._draw_panel(screen, pygame.Rect(24, 35, 256, 38))
         screen.blit(self.small_caps_font.render("DREAMFALL  /  EPISODE 1", False, (232, 218, 194)), (36, 40))
         screen.blit(self.small_caps_font.render("REALITY", False, (225, 183, 106)), (36, 57))
@@ -257,6 +448,8 @@ class Bedroom(Scene):
         time_text = self.small_caps_font.render("7:14 AM", False, (240, 226, 204))
         screen.blit(time_text, (clock_panel.centerx - time_text.get_width() // 2, 46))
 
+        if not show_message_panel:
+            return
         message_panel = pygame.Rect(WIDTH - 466, HEIGHT - 130, 442, 78)
         self._draw_panel(screen, message_panel)
         if self.notice_frames:

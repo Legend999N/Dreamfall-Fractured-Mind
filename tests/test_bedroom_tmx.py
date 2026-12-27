@@ -170,7 +170,7 @@ class BedroomTiledMapTests(unittest.TestCase):
         self.assertIsInstance(scene.map, TiledTileMap)
         self.assertEqual(scene.player.rect.topleft, (207, 268))
         self.assertEqual(scene.player.rect.size, (30, 20))
-        self.assertEqual(len(scene.props), 16)
+        self.assertEqual(len(scene.props), 33)
         slippers = next(prop for prop in scene.props if prop["kind"] == "slippers")
         self.assertEqual(slippers["layer"], "furniture")
         self.assertIsNotNone(slippers["solid"])
@@ -214,8 +214,8 @@ class BedroomTiledMapTests(unittest.TestCase):
             for _ in range(10):
                 player.movement(self.tiled_map)
         diagonal_distance = pygame.Vector2(player.rect.topleft).distance_to(start)
-        self.assertGreater(diagonal_distance, 27)
-        self.assertLess(diagonal_distance, 31)
+        self.assertGreater(diagonal_distance, 25)
+        self.assertLess(diagonal_distance, 27)
 
     def test_player_and_furniture_are_depth_sorted_by_ground_position(self):
         scene = Bedroom()
@@ -226,31 +226,34 @@ class BedroomTiledMapTests(unittest.TestCase):
 
         def record_prop(surface, prop):
             if prop["layer"] == "furniture":
-                draw_order.append(prop["kind"])
+                draw_order.append((prop["kind"], prop.get("render_part")))
             original_draw_prop(surface, prop)
 
         def record_player(*_args):
-            draw_order.append("player")
+            draw_order.append(("player", None))
 
         scene.player.rect.topleft = (630, 610)
         with patch.object(scene, "_draw_prop", side_effect=record_prop), patch.object(
             scene.player, "draw", side_effect=record_player
         ):
             scene.draw(screen)
-        self.assertGreater(draw_order.index("player"), draw_order.index("bed"))
+        self.assertGreater(draw_order.index(("player", None)), draw_order.index(("bed", "foreground")))
 
         draw_order.clear()
-        scene.player.rect.topleft = (207, 268)
+        scene.player.rect.topleft = (740, 220)
         with patch.object(scene, "_draw_prop", side_effect=record_prop), patch.object(
             scene.player, "draw", side_effect=record_player
         ):
             scene.draw(screen)
-        self.assertLess(draw_order.index("player"), draw_order.index("bed"))
+        self.assertLess(draw_order.index(("player", None)), draw_order.index(("bed", "foreground")))
+        self.assertLess(draw_order.index(("bed", "rear")), draw_order.index(("player", None)))
 
     def test_painting_modal_closes_with_e_and_locks_movement(self):
         scene = Bedroom()
         scene.start()
-        scene.player.rect.topleft = (800, 182)
+        # Stand directly beneath the wall-mounted photograph beside the bed.
+        scene.player.rect.topleft = (898, 162)
+        scene.player.direction = "up"
         scene.nearby = scene._find_nearby_prop()
         self.assertEqual(scene.nearby["kind"], "picture_frame")
 
@@ -271,8 +274,10 @@ class BedroomTiledMapTests(unittest.TestCase):
             scene.update([press_e])
             self.assertFalse(scene.painting_open)
             self.assertEqual(scene.player.rect, before)
+            scene.player.rect.topleft = (500, 500)
+            resumed_start_x = scene.player.rect.x
             scene.update([])
-            self.assertGreater(scene.player.rect.x, before.x)
+            self.assertGreater(scene.player.rect.x, resumed_start_x)
 
 
 if __name__ == "__main__":

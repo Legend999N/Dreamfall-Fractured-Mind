@@ -18,3 +18,9 @@ class SceneManager:
         screen.fill((10,10,20))
         if self.current_scene:
             self.current_scene.draw(screen)
+
+
+    def handle_escape(self):
+        if self.current_scene:
+            return self.current_scene.handle_escape()
+        return False

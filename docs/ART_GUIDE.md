@@ -1,15 +1,19 @@
-Resolution
+## Episode 1: Reality Bedroom
 
-32x32 tiles
-
-Character
-
-32x48
-
-Palette
-
-Dark blue
-Purple
-Gray
-Black
-Warm orange
+- **Perspective:** Orthogonal top-down RPG (Pokémon GBA-inspired readability) aligned to a `32×32 px` tile grid (`40×23` map = `1280×736 px`, displayed inside `1280×720 px` with a centered `8 px` top/bottom crop and no scaling).
+- **Pixel density:** Author sprites, tiles, and protagonist at half resolution and nearest-neighbor scale `2×` so every asset shares identical `2×2` pixel clusters. No automatic anti-aliasing or non-integer scaling.
+- **Character frames:** `64×80 px` (`32×40` logical `2×`), 4 directions (`down`, `left`, `right`, `up`) × 4 walk frames, grounded foot line at `bottom = 78`, independent `30×20 px` collision footprint.
+- **Protagonist anchors:** Teenage boy with messy layered espresso-brown hair, warm peach skin, teal-tinted anime eyes, teal zip-up hoodie (resting rear hood visible from behind) over a cream crewneck tee, dark charcoal slim trousers, chestnut sneakers with cream soles.
+- **Lighting & outlines:** Upper-left warm morning light source; hue-shifted limited color ramps (cool plum/slate shadows, warm cream/honey highlights); selective outlining (`selout`).
+- **Core palette:**
+  - Wallpaper cream: `#F7EFDA`, `#ECE0C5`, `#E0D1B3`, `#D0C0A2`, `#BAA98D`
+  - Warm oak wood: `#EBC086`, `#D6A066`, `#BC8250`, `#9C663E`, `#7A4D30`, `#583725`, `#3B251D`
+  - Slate-blue bedding/rug: `#CEDEE5`, `#A5BECC`, `#7896AB`, `#56728A`, `#3E526A`, `#2C384A`
+  - Terracotta accents: `#EBAA81`, `#D6845F`, `#B86045`, `#924434`, `#682F29`
+  - Selective ink: `#2B1D20`
+- **Mood:** Keep Episode 1's opening reality bedroom warm, tidy, peaceful, and safe. Reserve cracks, heavy distortion, and cold lighting for dream states.
+- **Active assets:** `maps/bedroom_candidate_v5.tmx` (Concept A — **Warm Zoned Loft**, authoritative runtime map; `maps/bedroom_candidate_v3.tmx`, `maps/bedroom_candidate_v4.tmx`, and `maps/bedroom.tmx` preserved). Four lived-in zones around a sunlit crossroads: dressing corner (wardrobe, mirror, corkboard, plant), sleep & memory sanctuary (slate-blue zone rug under bed, nightstand, alarm clock, wall shelf, smaller `32×20` slippers, photo frame **beside** the bed), top-right bookshelf corner (bookshelf, trailing vine, plant, floor books), lower-left study nook (sage zone rug, freestanding desk, notebook, lamp + glow, chair, floor books), lower-right reading nook (terracotta zone rug, floor lamp + glow, tea table, armchair), and framed entryway (entrance carpet, plant, wooden stool). Soft honey-oak staggered floorboards (`bedroom_candidate_v5_floorboards.png`), static perimeter wall AO (`bedroom_candidate_v5_wall_ao.png`), and diagonal morning window-pane shafts (`bedroom_candidate_v5_sunlight.png`). No door prop is placed in the active bedroom.
+- **Shadows:** Flat rugs, carpets, AO, sunlight, and glow overlays cast no shadow. Furniture contact shadows anchor tightly beneath each sprite's actual opaque bounding box (`opaque_rect.bottom`), not padded canvas bottoms.
+- **Picture frame:** Wall icon (`assets/bedroom/sprites/picture_frame.png`, `64×64`) and dedicated integer-`2×` popup illustration (`assets/bedroom/sprites/picture_frame_zoom.png`, `224×224`, clipped to the inner mat border) depict a smaller child version of the teenage boy protagonist beside a noticeably taller girl whose face is naturally smudged/faded into aged dust via ordered `4×4` Bayer dithering (no hard cutout; per project owner direction).
+- **Active protagonist sprite:** `assets/bedroom/candidates/protagonist_walk_candidate.png` (passed explicitly by V5 TMX; `assets/bedroom/iso/protagonist_walk.png` remains only as an outdated fallback default in `entities/player.py`).
+- **Art regeneration:** Pure Pygame generators (zero extra dependencies) — `venv\Scripts\python.exe tools\upgrade_bedroom_pixel_art.py` (core sprites & portraits) and `venv\Scripts\python.exe tools\build_tiled_bedroom_candidate_v5.py` (V5 zoned room assets & map). Optional offline tool dependency: `Pillow>=10.0` (`tools/requirements.txt`).

@@ -10,3 +10,7 @@ class Scene:
 
     def draw(self, screen):
         pass
+
+
+    def handle_escape(self):
+        return False

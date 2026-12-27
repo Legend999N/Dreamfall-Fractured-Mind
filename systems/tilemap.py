@@ -67,6 +67,7 @@ class TiledTileMap:
     COLLISION_LAYER = "Collision"
     PROP_LAYER = "Bedroom Props"
     FURNITURE_COLLISION_LAYER = "Furniture Collision"
+    PLAYER_SPAWN_LAYER = "Player Spawn"
 
     def __init__(self, tmx_path):
         self.path = Path(tmx_path).resolve()
@@ -94,11 +95,16 @@ class TiledTileMap:
         self.width = self.tmx.width * self.tile_width
         self.height = self.tmx.height * self.tile_height
         self.room_art_layer = self._get_layer(self.ROOM_ART_LAYER)
+        image_layer_element = root.find(f"imagelayer[@name='{self.ROOM_ART_LAYER}']")
+        self.room_art_visible = image_layer_element is None or image_layer_element.get("visible", "1") not in {
+            "0", "false", "False"
+        }
         self.floor_layer = self._get_layer("Floor")
         self.wall_layer = self._get_layer("Wall Kit")
         self.collision_layer = self._get_layer(self.COLLISION_LAYER)
         self.prop_layer = self._get_layer(self.PROP_LAYER)
         self.furniture_collision_layer = self._get_layer(self.FURNITURE_COLLISION_LAYER)
+        self.player_spawn_layer = self._get_optional_layer(self.PLAYER_SPAWN_LAYER)
         self.solid_rects = [
             pygame.Rect(round(obj.x), round(obj.y), round(obj.width), round(obj.height))
             for obj in self.furniture_collision_layer
@@ -111,14 +117,25 @@ class TiledTileMap:
         except (KeyError, ValueError) as error:
             raise ValueError(f"TMX map is missing the required {name!r} layer") from error
 
+    def _get_optional_layer(self, name):
+        try:
+            return self.tmx.get_layer_by_name(name)
+        except (KeyError, ValueError):
+            return None
+
+    def resolve_asset_path(self, asset):
+        """Resolve and validate an asset reference relative to this TMX file."""
+        asset_path = (self.path.parent / asset).resolve()
+        if not asset_path.is_file():
+            raise FileNotFoundError(f"TMX asset not found: {asset_path}")
+        return asset_path
+
     def load_prop_image(self, tiled_object):
         """Load an image-object sprite using its existing TMX asset property."""
         asset = tiled_object.properties.get("asset")
         if not asset:
             raise ValueError(f"TMX prop {tiled_object.name!r} has no 'asset' property")
-        asset_path = (self.path.parent / asset).resolve()
-        if not asset_path.is_file():
-            raise FileNotFoundError(f"TMX prop image not found: {asset_path}")
+        asset_path = self.resolve_asset_path(asset)
         if asset_path not in self._prop_image_cache:
             self._prop_image_cache[asset_path] = pygame.image.load(str(asset_path)).convert_alpha()
         return self._prop_image_cache[asset_path]
@@ -157,7 +174,7 @@ class TiledTileMap:
         return inside
 
     def draw(self, screen, camera):
-        if self.room_art_layer.visible and self.room_art_layer.image:
+        if self.room_art_visible and self.room_art_layer.image:
             image = self.room_art_layer.image
             destination = pygame.Rect(
                 round(getattr(self.room_art_layer, "offsetx", 0)) - int(camera.offset.x),

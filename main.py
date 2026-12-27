@@ -21,7 +21,8 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         elif event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            running = False
+            if not scene_manager.handle_escape():
+                running = False
 
     scene_manager.update(events)
     scene_manager.draw(screen)

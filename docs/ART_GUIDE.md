@@ -1,19 +1,27 @@
 ## Episode 1: Reality Bedroom
 
-- **Perspective:** Orthogonal top-down RPG (Pokémon GBA-inspired readability) aligned to a `32×32 px` tile grid (`40×23` map = `1280×736 px`, displayed inside `1280×720 px` with a centered `8 px` top/bottom crop and no scaling).
-- **Pixel density:** Author sprites, tiles, and protagonist at half resolution and nearest-neighbor scale `2×` so every asset shares identical `2×2` pixel clusters. No automatic anti-aliasing or non-integer scaling.
-- **Character frames:** `64×80 px` (`32×40` logical `2×`), 4 directions (`down`, `left`, `right`, `up`) × 4 walk frames, grounded foot line at `bottom = 78`, independent `30×20 px` collision footprint.
-- **Protagonist anchors:** Teenage boy with messy layered espresso-brown hair, warm peach skin, teal-tinted anime eyes, teal zip-up hoodie (resting rear hood visible from behind) over a cream crewneck tee, dark charcoal slim trousers, chestnut sneakers with cream soles.
-- **Lighting & outlines:** Upper-left warm morning light source; hue-shifted limited color ramps (cool plum/slate shadows, warm cream/honey highlights); selective outlining (`selout`).
-- **Core palette:**
-  - Wallpaper cream: `#F7EFDA`, `#ECE0C5`, `#E0D1B3`, `#D0C0A2`, `#BAA98D`
-  - Warm oak wood: `#EBC086`, `#D6A066`, `#BC8250`, `#9C663E`, `#7A4D30`, `#583725`, `#3B251D`
-  - Slate-blue bedding/rug: `#CEDEE5`, `#A5BECC`, `#7896AB`, `#56728A`, `#3E526A`, `#2C384A`
-  - Terracotta accents: `#EBAA81`, `#D6845F`, `#B86045`, `#924434`, `#682F29`
-  - Selective ink: `#2B1D20`
-- **Mood:** Keep Episode 1's opening reality bedroom warm, tidy, peaceful, and safe. Reserve cracks, heavy distortion, and cold lighting for dream states.
-- **Active assets:** `maps/bedroom_candidate_v5.tmx` (Concept A — **Warm Zoned Loft**, authoritative runtime map; `maps/bedroom_candidate_v3.tmx`, `maps/bedroom_candidate_v4.tmx`, and `maps/bedroom.tmx` preserved). Four lived-in zones around a sunlit crossroads: dressing corner (wardrobe, mirror, corkboard, plant), sleep & memory sanctuary (slate-blue zone rug under bed, nightstand, alarm clock, wall shelf, smaller `32×20` slippers, photo frame **beside** the bed), top-right bookshelf corner (bookshelf, trailing vine, plant, floor books), lower-left study nook (sage zone rug, freestanding desk, notebook, lamp + glow, chair, floor books), lower-right reading nook (terracotta zone rug, floor lamp + glow, tea table, armchair), and framed entryway (entrance carpet, plant, wooden stool). Soft honey-oak staggered floorboards (`bedroom_candidate_v5_floorboards.png`), static perimeter wall AO (`bedroom_candidate_v5_wall_ao.png`), and diagonal morning window-pane shafts (`bedroom_candidate_v5_sunlight.png`). No door prop is placed in the active bedroom.
-- **Shadows:** Flat rugs, carpets, AO, sunlight, and glow overlays cast no shadow. Furniture contact shadows anchor tightly beneath each sprite's actual opaque bounding box (`opaque_rect.bottom`), not padded canvas bottoms.
-- **Picture frame:** Wall icon (`assets/bedroom/sprites/picture_frame.png`, `64×64`) and dedicated integer-`2×` popup illustration (`assets/bedroom/sprites/picture_frame_zoom.png`, `224×224`, clipped to the inner mat border) depict a smaller child version of the teenage boy protagonist beside a noticeably taller girl whose face is naturally smudged/faded into aged dust via ordered `4×4` Bayer dithering (no hard cutout; per project owner direction).
-- **Active protagonist sprite:** `assets/bedroom/candidates/protagonist_walk_candidate.png` (passed explicitly by V5 TMX; `assets/bedroom/iso/protagonist_walk.png` remains only as an outdated fallback default in `entities/player.py`).
-- **Art regeneration:** Pure Pygame generators (zero extra dependencies) — `venv\Scripts\python.exe tools\upgrade_bedroom_pixel_art.py` (core sprites & portraits) and `venv\Scripts\python.exe tools\build_tiled_bedroom_candidate_v5.py` (V5 zoned room assets & map). Optional offline tool dependency: `Pillow>=10.0` (`tools/requirements.txt`).
+- **Perspective:** Compact framed orthogonal top-down RPG (Style 2 — atmospheric anime RPG inspired by *To the Moon* / *Omori* / *Stardew Valley*). Map canvas stays `40×23` tiles (`1280×736 px`, displayed inside `1280×720 px` with a centered `8 px` top/bottom crop and no scaling); the cozy walkable interior is `960×416 px` (`x=160..1119`, `y=192..607`) framed in a dark `#191317` border so HUD panels sit cleanly outside the room with zero overlap.
+- **Pixel density:** Author sprites, tiles, and protagonist at half resolution and nearest-neighbor scale `2×` so every asset shares identical `2×2` pixel clusters. Binary alpha `[0, 255]` on every prop and character sprite (translucent alpha reserved solely for sunlight shafts and lamp glow overlays).
+- **Character frames:** `64×80 px` (`32×40` logical `2×`), 4 directions (`down`, `left`, `right`, `up`) × 4 walk frames, independent `30×20 px` collision footprint.
+- **Protagonist anchors:** Distinct teenage boy with swept chestnut-espresso hair and ahoge, warm peach skin, teal-cyan anime eyes, cream-lined teal zip-up hoodie, signature rust-amber scarf, dark charcoal trousers, and chestnut sneakers with cream soles.
+- **Lighting & outlines:** Warm morning light pouring diagonally through the `4×4` paned center window with matching cast mullion shadows and floating dust motes; hue-shifted limited color ramps; selective warm espresso-plum outlining (`#23191E`).
+- **Core Style 2 master palette:**
+  - Ink & cool shadows: `#23191E`, `#362427`, `#4A312C`
+  - Honey-walnut wood: `#3A2520`, `#4F3228`, `#654030`, `#7E5239`, `#986646`, `#B17C54`, `#C79265`, `#DBA978`, `#ECC291`
+  - Aged cream plaster: `#9E9083`, `#B5A796`, `#C8BAA6`, `#DACDB8`, `#E7DEC9`, `#F2EBD9`, `#FAF5E8`
+  - Muted slate-blue: `#2D394A`, `#415267`, `#586E82`, `#728B9E`, `#94ACBA`, `#BDD0D8`
+  - Dusty terracotta & scarf: `#5E2F2C`, `#85453C`, `#AD5E4F`, `#C87D67`, `#DE9E86`, `#EBC0A9`
+  - Botanical sage-green: `#2B3E31`, `#3E5C42`, `#587A52`, `#769A64`, `#9AB87C`, `#C0D49E`
+  - Protagonist teal hoodie: `#214247`, `#306166`, `#448284`, `#66A5A2`, `#8FC4BE`
+- **Mood:** Keep Episode 1's opening reality bedroom warm, lived-in, peaceful, and safe. Reserve cracks, heavy distortion, and cold lighting for dream states.
+- **Active assets:** `maps/bedroom_candidate_v6.tmx` (authoritative runtime map; `v3`, `v4`, `v5`, and `bedroom.tmx` preserved). Room backdrop (`assets/bedroom/style2_v6/room_backdrop.png`) renders seamless cross-faded vertical walnut floorboards, aged cream plaster, vertical-slat wainscoting, thick side walls, and a recessed doorway threshold. Back-wall furniture (`wardrobe`, `mirror`, `corkboard`, `window`, `nightstand`, `wall_shelf`, `bed`, `picture_frame`, `bookshelf`) sits flush against the baseboard (`y=192`). Key Style 2 upgrades:
+  - Crisp `15`-color slate-blue quilted `bed.png` + `bed_blanket_overlay.png` + peaceful closed-eye `sleeping_mc_head.png` (`E` beside bed to sleep/wake).
+  - Live clipped front-facing reflection inside `mirror.png` glass (`(16, 20, 32, 98)`).
+  - Closed-back button-tufted slate-blue upholstered study `chair.png` facing north with only the seat tucked beneath `desk.png`'s front apron.
+  - Sculpted 3/4 dusty-terracotta wingback `armchair.png` facing left toward `tea_table.png`.
+  - Taller `160×192` `bookshelf.png` matching the wardrobe scale.
+  - Matching cloth-bound `floor_books_study.png` / `floor_books_shelf.png` (`56×48`, binary alpha) and rounded wool `slippers.png` (`32×20`, binary alpha).
+- **Shadows:** Flat rugs, carpets, sunlight, and glow overlays cast no shadow. Grounded furniture anchors tight runtime contact shadows beneath `opaque_rect.bottom`; back-wall furniture (`solid.top <= floor_start_y + 2`) uses a tighter flat `5 px` foot-line shadow so nothing looks detached from the wall.
+- **Picture frame:** Wall icon (`assets/bedroom/sprites/picture_frame.png`, `64×64`) and integer-`2×` popup illustration (`assets/bedroom/sprites/picture_frame_zoom.png`, `224×224`, clipped to inner mat border) remain byte-exact: smaller child version of the boy protagonist beside a noticeably taller girl whose face is naturally smudged into aged dust via ordered `4×4` Bayer dithering.
+- **Active protagonist sprite:** `assets/bedroom/style2_v6/protagonist_style2.png` (`256×320`, `26` colors, passed explicitly by V6 TMX; `assets/bedroom/iso/protagonist_walk.png` remains only as an outdated fallback default in `entities/player.py`).
+- **Active art directory:** `assets/bedroom/style2_v6/` (referenced by `maps/bedroom_candidate_v6.tmx`). Prior bedroom maps (`v3`, `v4`, `v5`, `bedroom.tmx`) and sprite sets remain preserved.

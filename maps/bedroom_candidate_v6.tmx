@@ -1,0 +1,416 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="40" height="23" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="240">
+ <properties>
+  <property name="candidate_only" type="bool" value="true" />
+  <property name="candidate_generator_version" type="int" value="9" />
+  <property name="visual_direction" value="V6 candidate (Style 2 — Cozy framed bedroom, solid chair, atmospheric RPG)" />
+  <property name="authoritative_spawn_x" type="int" value="310" />
+  <property name="authoritative_spawn_y" type="int" value="288" />
+  <property name="proposed_wake_spawn_x" type="int" value="984" />
+  <property name="proposed_wake_spawn_y" type="int" value="320" />
+  <property name="framed_hud" type="bool" value="true" />
+  <property name="floor_start_y" type="int" value="192" />
+ </properties>
+ <tileset firstgid="1" source="../assets/bedroom/DreamfallBedroom.tsx" />
+ <tileset firstgid="65" source="../assets/bedroom/candidates/bedroom_candidate_wall_fill.tsx" />
+ <tileset firstgid="69" source="../assets/bedroom/candidates/bedroom_candidate_v5_floorboards.tsx" />
+ <tileset firstgid="85" source="../assets/bedroom/DreamfallBedroomProps.tsx" />
+ <imagelayer id="1" name="Room Art" offsetx="0" offsety="0" visible="1">
+  <image source="../assets/bedroom/style2_v6/room_backdrop.png" width="1280" height="736" />
+ </imagelayer>
+ <layer id="2" name="Floor" width="40" height="23" visible="0">
+  <data encoding="csv">
+81,69,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,77,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,77,69,73,69,69,69
+70,70,74,70,70,70,74,70,70,70,74,70,70,78,74,70,70,70,74,70,70,70,74,70,70,70,74,70,70,70,82,70,70,70,74,70,70,70,74,70
+75,71,71,71,75,71,71,71,75,79,71,71,75,71,71,71,75,71,71,71,75,71,71,71,75,71,79,71,75,71,71,71,75,71,71,71,75,71,71,71
+72,72,76,72,72,80,76,72,72,72,76,72,72,72,76,72,72,72,76,72,72,72,84,72,72,72,76,72,72,72,76,72,72,72,76,72,72,72,76,80
+73,77,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,77,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,69,77,73,69,69,69
+70,70,74,70,70,70,74,70,70,70,74,70,70,70,82,70,70,70,74,70,70,70,74,70,70,70,74,70,70,70,74,78,70,70,74,70,70,70,74,70
+75,71,71,71,75,71,71,71,75,71,79,71,75,71,71,71,75,71,71,71,75,71,71,71,75,71,71,79,75,71,71,71,75,71,71,71,75,71,71,71
+72,72,76,72,72,72,84,72,72,72,76,72,72,72,76,72,72,72,76,72,72,72,76,80,72,72,76,72,72,72,76,72,72,72,76,72,72,72,76,72
+73,69,77,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,69,77,73,69,69,69,73,69,69,69,73,69,69,69,73,69,69,69,81,69,69,69
+70,70,74,70,70,70,74,70,70,70,74,70,70,70,74,78,70,70,74,70,70,70,74,70,70,70,74,70,70,70,74,70,78,70,74,70,70,70,74,70
+75,71,71,71,75,71,71,71,75,71,71,79,75,71,71,71,75,71,71,71,75,71,71,71,75,71,71,71,83,71,71,71,75,71,71,71,75,71,71,71
+72,72,76,72,72,72,76,80,72,72,76,72,72,72,76,72,72,72,76,72,72,72,76,72,80,72,76,72,72,72,76,72,72,72,76,72,72,72,76,72
+73,69,69,77,73,69,69,69,73,69,69,69,73,69,69,69,73,69,69,69,81,69,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,77,69,69
+70,70,74,70,70,70,74,70,70,70,74,70,70,70,74,70,78,70,74,70,70,70,74,70,70,70,74,70,70,70,74,70,70,78,74,70,70,70,74,70
+75,71,71,71,75,71,71,71,75,71,71,71,83,71,71,71,75,71,71,71,75,71,71,71,75,71,71,71,75,79,71,71,75,71,71,71,75,71,71,71
+72,72,76,72,72,72,76,72,80,72,76,72,72,72,76,72,72,72,76,72,72,72,76,72,72,80,76,72,72,72,76,72,72,72,76,72,72,72,76,72
+73,69,69,69,81,69,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,77,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,77,69
+78,70,74,70,70,70,74,70,70,70,74,70,70,70,74,70,70,78,74,70,70,70,74,70,70,70,74,70,70,70,74,70,70,70,82,70,70,70,74,70
+75,71,71,71,75,71,71,71,75,71,71,71,75,79,71,71,75,71,71,71,75,71,71,71,75,71,71,71,75,71,79,71,75,71,71,71,75,71,71,71
+72,72,76,72,72,72,76,72,72,80,76,72,72,72,76,72,72,72,76,72,72,72,76,72,72,72,84,72,72,72,76,72,72,72,76,72,72,72,76,72
+73,69,69,69,73,77,69,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,77,69,73,69,69,69,73,69,69,69,73,69,69,69,73,69,69,77
+70,78,74,70,70,70,74,70,70,70,74,70,70,70,74,70,70,70,82,70,70,70,74,70,70,70,74,70,70,70,74,70,70,70,74,78,70,70,74,70
+75,71,71,71,75,71,71,71,75,71,71,71,75,71,79,71,75,71,71,71,75,71,71,71,75,71,71,71,75,71,71,79,75,71,71,71,75,71,71,71
+</data>
+ </layer>
+ <layer id="3" name="Wall Kit" width="40" height="23" visible="0">
+  <data encoding="csv">
+65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68
+65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68
+65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68
+65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68,65,66,67,68
+14,9,9,9,9,9,9,10,9,9,9,9,9,9,10,9,9,9,9,9,9,10,9,9,9,9,9,9,10,9,9,9,9,9,9,10,9,9,9,15
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12
+16,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,17
+</data>
+ </layer>
+ <layer id="4" name="Collision" width="40" height="23" visible="0">
+  <data encoding="csv">
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+</data>
+ </layer>
+ <objectgroup id="5" name="Bedroom Props" draworder="index">
+  <object id="1" name="rug" x="624" y="192" width="276" height="184">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/sleep_rug.png" />
+    <property name="kind" value="rug" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/sleep_rug.png" width="276" height="184" />
+  </object>
+  <object id="21" name="study_rug" x="188" y="396" width="252" height="172">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/study_rug.png" />
+    <property name="kind" value="study_rug" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/study_rug.png" width="252" height="172" />
+  </object>
+  <object id="22" name="reading_rug" x="858" y="396" width="212" height="152">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/reading_rug.png" />
+    <property name="kind" value="reading_rug" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/reading_rug.png" width="212" height="152" />
+  </object>
+  <object id="23" name="window_sunlight" x="482" y="192" width="420" height="280">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/window_sunlight.png" />
+    <property name="kind" value="window_sunlight" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/window_sunlight.png" width="420" height="280" />
+  </object>
+  <object id="24" name="lamp_glow_floor" x="842" y="326" width="116" height="116">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/lamp_glow_floor.png" />
+    <property name="kind" value="lamp_glow_floor" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/lamp_glow_floor.png" width="116" height="116" />
+  </object>
+  <object id="2" name="window" x="454" y="80" width="160" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/window.png" />
+    <property name="kind" value="window" />
+    <property name="render_layer" value="wall" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/window.png" width="160" height="96" />
+  </object>
+  <object id="3" name="picture_frame" x="874" y="88" width="64" height="64">
+   <properties>
+    <property name="asset" value="../assets/bedroom/sprites/picture_frame.png" />
+    <property name="kind" value="picture_frame" />
+    <property name="render_layer" value="wall" />
+   </properties>
+   <image source="../assets/bedroom/sprites/picture_frame.png" width="64" height="64" />
+  </object>
+  <object id="4" name="mirror" x="284" y="76" width="64" height="128">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/mirror.png" />
+    <property name="kind" value="mirror" />
+    <property name="render_layer" value="wall" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/mirror.png" width="64" height="128" />
+  </object>
+  <object id="5" name="bed" x="738" y="112" width="128" height="160">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/bed.png" />
+    <property name="kind" value="bed" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="272" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/bed.png" width="128" height="160" />
+  </object>
+  <object id="6" name="nightstand" x="628" y="122" width="96" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/nightstand.png" />
+    <property name="kind" value="nightstand" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="218" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/nightstand.png" width="96" height="96" />
+  </object>
+  <object id="7" name="desk" x="214" y="404" width="160" height="128">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/desk.png" />
+    <property name="kind" value="desk" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="532" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/desk.png" width="160" height="128" />
+  </object>
+  <object id="8" name="chair" x="236" y="478" width="96" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/chair.png" />
+    <property name="kind" value="chair" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="504" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/chair.png" width="96" height="96" />
+  </object>
+  <object id="9" name="bookshelf" x="950" y="88" width="160" height="192">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/bookshelf.png" />
+    <property name="kind" value="bookshelf" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="280" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/bookshelf.png" width="160" height="192" />
+  </object>
+  <object id="10" name="plant" x="1042" y="286" width="64" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/plant.png" />
+    <property name="kind" value="plant" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="378" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/plant.png" width="64" height="96" />
+  </object>
+  <object id="11" name="wardrobe" x="176" y="88" width="96" height="160">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/wardrobe.png" />
+    <property name="kind" value="wardrobe" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="248" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/wardrobe.png" width="96" height="160" />
+  </object>
+  <object id="12" name="entrance_carpet" x="576" y="546" width="128" height="64">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/entrance_carpet.png" />
+    <property name="kind" value="entrance_carpet" />
+    <property name="render_layer" value="rug" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/entrance_carpet.png" width="128" height="64" />
+  </object>
+  <object id="13" name="slippers" x="694" y="266" width="32" height="20">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/slippers.png" />
+    <property name="kind" value="slippers" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="284" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/slippers.png" width="32" height="20" />
+  </object>
+  <object id="14" name="alarm_clock" x="648" y="138" width="32" height="32">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/hotspot_32.png" />
+    <property name="kind" value="alarm_clock" />
+    <property name="render_layer" value="detail" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/hotspot_32.png" width="32" height="32" />
+  </object>
+  <object id="15" name="open_notebook" x="250" y="436" width="32" height="32">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/hotspot_32.png" />
+    <property name="kind" value="open_notebook" />
+    <property name="render_layer" value="detail" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/hotspot_32.png" width="32" height="32" />
+  </object>
+  <object id="16" name="lamp" x="324" y="428" width="32" height="32">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/hotspot_32.png" />
+    <property name="kind" value="lamp" />
+    <property name="render_layer" value="detail" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/hotspot_32.png" width="32" height="32" />
+  </object>
+  <object id="25" name="corkboard" x="362" y="88" width="80" height="56">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/corkboard.png" />
+    <property name="kind" value="corkboard" />
+    <property name="render_layer" value="wall" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/corkboard.png" width="80" height="56" />
+  </object>
+  <object id="26" name="wall_shelf" x="634" y="72" width="84" height="44">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/wall_shelf.png" />
+    <property name="kind" value="wall_shelf" />
+    <property name="render_layer" value="wall" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/wall_shelf.png" width="84" height="44" />
+  </object>
+  <object id="28" name="plant_left" x="168" y="282" width="64" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/plant.png" />
+    <property name="kind" value="plant_left" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="374" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/plant.png" width="64" height="96" />
+  </object>
+  <object id="29" name="plant_entry" x="494" y="514" width="64" height="96">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/plant.png" />
+    <property name="kind" value="plant_entry" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="606" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/plant.png" width="64" height="96" />
+  </object>
+  <object id="30" name="small_stool" x="724" y="554" width="40" height="40">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/small_stool.png" />
+    <property name="kind" value="small_stool" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="592" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/small_stool.png" width="40" height="40" />
+  </object>
+  <object id="31" name="floor_books_study" x="384" y="476" width="56" height="48">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/floor_books_study.png" />
+    <property name="kind" value="floor_books_study" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="518" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/floor_books_study.png" width="56" height="48" />
+  </object>
+  <object id="32" name="floor_books_shelf" x="972" y="288" width="56" height="48">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/floor_books_shelf.png" />
+    <property name="kind" value="floor_books_shelf" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="330" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/floor_books_shelf.png" width="56" height="48" />
+  </object>
+  <object id="33" name="floor_lamp" x="878" y="366" width="44" height="104">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/floor_lamp.png" />
+    <property name="kind" value="floor_lamp" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="468" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/floor_lamp.png" width="44" height="104" />
+  </object>
+  <object id="34" name="tea_table" x="918" y="456" width="60" height="52">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/tea_table.png" />
+    <property name="kind" value="tea_table" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="504" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/tea_table.png" width="60" height="52" />
+  </object>
+  <object id="35" name="armchair" x="984" y="424" width="80" height="84">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/armchair.png" />
+    <property name="kind" value="armchair" />
+    <property name="render_layer" value="furniture" />
+    <property name="depth_sort_y" type="int" value="500" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/armchair.png" width="80" height="84" />
+  </object>
+  <object id="36" name="lamp_glow_desk" x="268" y="376" width="92" height="92">
+   <properties>
+    <property name="asset" value="../assets/bedroom/style2_v6/lamp_glow_desk.png" />
+    <property name="kind" value="lamp_glow_desk" />
+    <property name="render_layer" value="detail" />
+   </properties>
+   <image source="../assets/bedroom/style2_v6/lamp_glow_desk.png" width="92" height="92" />
+  </object>
+ </objectgroup>
+ <objectgroup id="6" name="Furniture Collision">
+  <object id="101" name="bed_collision" x="744" y="192" width="116" height="76" />
+  <object id="102" name="nightstand_collision" x="640" y="192" width="72" height="26" />
+  <object id="103" name="desk_collision" x="224" y="420" width="140" height="100" />
+  <object id="104" name="chair_collision" x="258" y="522" width="50" height="32" />
+  <object id="105" name="bookshelf_collision" x="958" y="192" width="144" height="84" />
+  <object id="106" name="plant_collision" x="1056" y="348" width="36" height="26" />
+  <object id="107" name="wardrobe_collision" x="184" y="192" width="80" height="52" />
+  <object id="108" name="slippers_collision" x="698" y="270" width="24" height="14" />
+  <object id="110" name="plant_left_collision" x="182" y="346" width="36" height="24" />
+  <object id="111" name="plant_entry_collision" x="508" y="578" width="36" height="24" />
+  <object id="112" name="small_stool_collision" x="730" y="566" width="28" height="22" />
+  <object id="113" name="floor_books_study_collision" x="392" y="492" width="40" height="26" />
+  <object id="114" name="floor_books_shelf_collision" x="980" y="304" width="40" height="26" />
+  <object id="115" name="floor_lamp_collision" x="886" y="448" width="28" height="18" />
+  <object id="116" name="tea_table_collision" x="924" y="468" width="48" height="34" />
+  <object id="117" name="armchair_collision" x="994" y="444" width="62" height="56" />
+ </objectgroup>
+ <objectgroup id="7" name="Player Spawn">
+  <object id="201" name="player_spawn" class="PlayerSpawn" x="310" y="288">
+   <properties>
+    <property name="kind" value="player_spawn" />
+    <property name="facing" value="down" />
+    <property name="asset" value="../assets/bedroom/style2_v6/protagonist_style2.png" />
+    <property name="frame_width" type="int" value="64" />
+    <property name="frame_height" type="int" value="80" />
+    <property name="collision_width" type="int" value="30" />
+    <property name="collision_height" type="int" value="20" />
+    <property name="depth_sort_y" type="int" value="288" />
+   </properties>
+   <point />
+  </object>
+  <object id="202" name="proposed_wake_spawn" class="SpawnProposal" x="984" y="320">
+   <properties>
+    <property name="kind" value="proposed_wake_spawn" />
+    <property name="candidate_proposal" type="bool" value="true" />
+    <property name="authoritative" type="bool" value="false" />
+    <property name="facing" value="down" />
+    <property name="asset" value="../assets/bedroom/style2_v6/protagonist_style2.png" />
+    <property name="frame_width" type="int" value="64" />
+    <property name="frame_height" type="int" value="80" />
+    <property name="collision_width" type="int" value="30" />
+    <property name="collision_height" type="int" value="20" />
+    <property name="depth_sort_y" type="int" value="340" />
+   </properties>
+   <point />
+  </object>
+ </objectgroup>
+</map>

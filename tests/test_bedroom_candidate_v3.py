@@ -23,7 +23,7 @@ def make_v3_scene():
     orig_with_name = Path.with_name
 
     def patched_with_name(self, name):
-        if name == "bedroom_candidate_v5.tmx":
+        if name == "bedroom_candidate_v6.tmx":
             return orig_with_name(self, "bedroom_candidate_v3.tmx")
         return orig_with_name(self, name)
 

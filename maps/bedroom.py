@@ -39,6 +39,23 @@ class Bedroom(Scene):
         )
         self.shadow_cache = {}
         self.painting_open = False
+        self.sleeping_in_bed = False
+        self.pre_sleep_pos = None
+        bed_prop = next((prop for prop in self.props if prop["kind"] == "bed"), None)
+        self.bed_overlay = None
+        self.sleeping_head = None
+        if not self.USE_PYTHON_FALLBACK and bed_prop:
+            bed_asset = next(
+                (o.properties.get("asset", "") for o in self.map.prop_layer if o.name == "bed"),
+                "",
+            )
+            if bed_asset:
+                bed_dir = self.map.resolve_asset_path(bed_asset).parent
+                ov_path = bed_dir / "bed_blanket_overlay.png"
+                hd_path = bed_dir / "sleeping_mc_head.png"
+                if ov_path.is_file() and hd_path.is_file():
+                    self.bed_overlay = pygame.image.load(str(ov_path)).convert_alpha()
+                    self.sleeping_head = pygame.image.load(str(hd_path)).convert_alpha()
         painting = next((prop for prop in self.props if prop["kind"] == "picture_frame"), None)
         self.painting_image = painting["image"] if painting else None
         zoom_path = ART / "sprites" / "picture_frame_zoom.png"
@@ -65,7 +82,7 @@ class Bedroom(Scene):
         self.map = TileMap(self.room_tiles, solids)
 
     def _load_tiled_room(self):
-        map_path = Path(__file__).resolve().with_name("bedroom_candidate_v5.tmx")
+        map_path = Path(__file__).resolve().with_name("bedroom_candidate_v6.tmx")
         self.map = TiledTileMap(map_path)
         if self.map.player_spawn_layer is None:
             raise ValueError("Active bedroom map is missing the Player Spawn layer")
@@ -265,11 +282,11 @@ class Bedroom(Scene):
         # quiet while facing down and lets players target what they face.
         reach = self.player.rect.move(fx * 12, fy * 12).inflate(24, 24)
 
-        # The wall-mounted picture sits above the blocked bed headboard, so keep
-        # an upward/side reach margin allowing inspection from the walkable
-        # corridor beside the bed without climbing onto the pillow.
+        # The wall-mounted picture sits high on the plaster wall, so keep an
+        # upward reach margin when facing up or standing directly underneath
+        # without stealing interactions while facing away (e.g. left at the bed).
         picture = next((prop for prop in self.props if prop["kind"] == "picture_frame"), None)
-        if picture and picture.get("message"):
+        if picture and picture.get("message") and self.player.direction != "left":
             picture_reach = self.player.rect.inflate(48, 48)
             picture_reach.top -= 40
             picture_reach.height += 40
@@ -296,6 +313,15 @@ class Bedroom(Scene):
                     )
                 else:
                     edge_dist = self._rect_distance(self.player.rect, target) + 12.0
+            elif prop["layer"] == "wall" and self.player.direction == "up":
+                # Wall-mounted objects (window, mirror, photo) hang above the
+                # baseboard seam, so extend upward reach cleanly when facing up.
+                wall_probe = reach.inflate(0, 32)
+                wall_probe.top -= 16
+                if not wall_probe.colliderect(target):
+                    continue
+                anchor = prop["solid"] or target
+                edge_dist = self._rect_distance(self.player.rect, anchor)
             else:
                 if not reach.colliderect(target):
                     continue
@@ -319,7 +345,19 @@ class Bedroom(Scene):
         if self.painting_open:
             self.painting_open = False
             return True
+        if self.sleeping_in_bed:
+            self._wake_from_bed()
+            return True
         return False
+
+    def _wake_from_bed(self):
+        self.sleeping_in_bed = False
+        if self.pre_sleep_pos is not None:
+            self.player.rect.topleft = self.pre_sleep_pos
+            self.player.pos.update(self.pre_sleep_pos)
+            self.pre_sleep_pos = None
+        self.notice = "You get out of bed."
+        self.notice_frames = 140
 
     def update(self, events=None):
         events = events or ()
@@ -329,6 +367,21 @@ class Bedroom(Scene):
                 for event in events
             ):
                 self.painting_open = False
+            return
+
+        if self.sleeping_in_bed:
+            keys = pygame.key.get_pressed()
+            move_pressed = any(
+                keys[k] for k in (
+                    pygame.K_w, pygame.K_a, pygame.K_s, pygame.K_d,
+                    pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT,
+                )
+            )
+            e_pressed = any(
+                event.type == pygame.KEYDOWN and event.key == INTERACTION_KEY for event in events
+            )
+            if move_pressed or e_pressed:
+                self._wake_from_bed()
             return
 
         self.player.movement(self.map)
@@ -342,6 +395,11 @@ class Bedroom(Scene):
                     self.painting_open = True
                     self.notice = self.painting_message
                     self.notice_frames = 260
+                elif self.nearby and self.nearby["kind"] == "bed" and self.bed_overlay is not None:
+                    self.pre_sleep_pos = self.player.rect.topleft
+                    self.sleeping_in_bed = True
+                    self.notice = "You slip under the covers. (E or move to get up)"
+                    self.notice_frames = 260
                 else:
                     self.notice = self.nearby["message"] if self.nearby else "Nothing nearby catches your attention."
                     self.notice_frames = 260
@@ -352,6 +410,8 @@ class Bedroom(Scene):
         for prop in self.props:
             if prop["layer"] in ("wall", "rug"):
                 self._draw_prop(screen, prop)
+                if prop["kind"] == "mirror" and not self.sleeping_in_bed:
+                    self._draw_mirror_reflection(screen, prop)
 
         furniture_props = [prop for prop in self.props if prop["layer"] == "furniture"]
         split_props = [prop for prop in furniture_props if prop.get("occlusion_slices")]
@@ -381,11 +441,25 @@ class Bedroom(Scene):
         actors.sort(key=lambda actor: actor["sort_y"])
         for actor in actors:
             if actor["layer"] == "player":
-                self.player.draw(screen, self.camera)
+                if not self.sleeping_in_bed:
+                    self.player.draw(screen, self.camera)
             else:
                 if actor.get("render_part") != "foreground":
                     self._draw_ground_shadow(screen, actor)
                 self._draw_prop(screen, actor)
+                if (
+                    self.sleeping_in_bed
+                    and actor.get("kind") == "bed"
+                    and actor.get("render_part") == "foreground"
+                    and self.bed_overlay is not None
+                    and self.sleeping_head is not None
+                ):
+                    bed_prop = next(p for p in self.props if p["kind"] == "bed")
+                    bx = bed_prop["rect"].x - int(self.camera.offset.x)
+                    by = bed_prop["rect"].y - int(self.camera.offset.y)
+                    # Draw MC head resting on the plump pillow, then blanket overlay on top!
+                    screen.blit(self.sleeping_head, (bx + 32, by + 20))
+                    screen.blit(self.bed_overlay, (bx, by))
 
         for prop in self.props:
             if prop["layer"] == "detail":
@@ -398,16 +472,26 @@ class Bedroom(Scene):
     def _draw_ground_shadow(self, screen, prop):
         # Anchor subtle contact shadows tightly beneath actual opaque pixels
         # rather than padded canvas bottoms so furniture never looks floating.
+        # Back-wall furniture (resting flush against baseboard) uses a tighter flat
+        # foot-line shadow so it never reads pulled away from the wall.
         anchor = prop.get("opaque_rect", prop["rect"])
-        width = max(24, min(142, int(anchor.width * 0.90)))
-        height = max(6, min(10, width // 14))
-        size = (width, height)
+        solid = prop.get("solid")
+        wall_floor_y = (
+            int(self.map.tmx.properties.get("floor_start_y", 160))
+            if not self.USE_PYTHON_FALLBACK
+            else 160
+        )
+        flush_wall = bool(solid and solid.top <= wall_floor_y + 2)
+        width = max(24, min(142, int(anchor.width * (0.94 if flush_wall else 0.90))))
+        height = 5 if flush_wall else max(6, min(10, width // 14))
+        alpha = 46 if flush_wall else 56
+        size = (width, height, alpha)
         if size not in self.shadow_cache:
-            shadow = pygame.Surface(size, pygame.SRCALPHA)
-            pygame.draw.ellipse(shadow, (32, 23, 18, 56), shadow.get_rect())
+            shadow = pygame.Surface((width, height), pygame.SRCALPHA)
+            pygame.draw.ellipse(shadow, (32, 23, 18, alpha), shadow.get_rect())
             self.shadow_cache[size] = shadow
         x = anchor.centerx - width // 2 - int(self.camera.offset.x)
-        y = anchor.bottom - height // 2 + 1 - int(self.camera.offset.y)
+        y = anchor.bottom - (3 if flush_wall else height // 2 - 1) - int(self.camera.offset.y)
         screen.blit(self.shadow_cache[size], (x, y))
 
     def _draw_painting_window(self, screen):
@@ -430,6 +514,40 @@ class Bedroom(Scene):
         close_hint = self.small_caps_font.render("E / ESC   CLOSE", False, (226, 185, 111))
         screen.blit(close_hint, (panel.centerx - close_hint.get_width() // 2, panel.bottom - 30))
 
+    def _draw_mirror_reflection(self, screen, mirror_prop):
+        """Render a clipped, tinted live reflection of the protagonist inside the mirror glass."""
+        mrect = mirror_prop["rect"].move(-int(self.camera.offset.x), -int(self.camera.offset.y))
+        dist_x = abs(self.player.rect.centerx - mirror_prop["rect"].centerx)
+        dist_y = self.player.rect.bottom - mirror_prop["rect"].bottom
+        if dist_x > 160 or dist_y < -40 or dist_y > 260:
+            return
+        fade = max(0.0, 1.0 - max(0, dist_x - 35) / 125.0) * max(0.0, 1.0 - max(0, dist_y - 30) / 230.0)
+        alpha = int(145 * fade)
+        if alpha <= 8:
+            return
+
+        # Mirror faces south, so player walking up toward it sees their front face!
+        reflected_dir = {"up": "down", "down": "up", "left": "left", "right": "right"}[self.player.direction]
+        row = {"down": 0, "left": 1, "right": 2, "up": 3}[reflected_dir]
+        src = pygame.Rect(
+            self.player.frame * self.player.FRAME_WIDTH,
+            row * self.player.FRAME_HEIGHT,
+            self.player.FRAME_WIDTH,
+            self.player.FRAME_HEIGHT,
+        )
+        frame = self.player.sprite.subsurface(src).copy()
+        frame.set_alpha(alpha)
+
+        glass = pygame.Rect(mrect.x + 16, mrect.y + 20, max(8, mrect.width - 32), max(8, mrect.height - 30))
+        dx = self.player.rect.centerx - mirror_prop["rect"].centerx
+        rx = glass.centerx + int(dx * 0.35) - self.player.FRAME_WIDTH // 2
+        ry = glass.bottom - self.player.FRAME_HEIGHT + 2
+
+        prev_clip = screen.get_clip()
+        screen.set_clip(glass)
+        screen.blit(frame, (rx, ry))
+        screen.set_clip(prev_clip)
+
     def _draw_prop(self, screen, prop):
         rect = prop["rect"].move(-int(self.camera.offset.x), -int(self.camera.offset.y))
         screen.blit(prop["image"], rect.topleft)
@@ -439,18 +557,26 @@ class Bedroom(Scene):
         self._draw_prop(screen, {**prop, **image_and_rect, "render_part": part})
 
     def _draw_hud(self, screen, show_message_panel=True):
-        self._draw_panel(screen, pygame.Rect(24, 35, 256, 38))
-        screen.blit(self.small_caps_font.render("DREAMFALL  /  EPISODE 1", False, (232, 218, 194)), (36, 40))
-        screen.blit(self.small_caps_font.render("REALITY", False, (225, 183, 106)), (36, 57))
+        framed = (
+            bool(self.map.tmx.properties.get("framed_hud", False))
+            if not self.USE_PYTHON_FALLBACK
+            else False
+        )
+        top_y = 10 if framed else 35
+        self._draw_panel(screen, pygame.Rect(24, top_y, 256, 38))
+        screen.blit(self.small_caps_font.render("DREAMFALL  /  EPISODE 1", False, (232, 218, 194)), (36, top_y + 5))
+        screen.blit(self.small_caps_font.render("REALITY", False, (225, 183, 106)), (36, top_y + 22))
 
-        clock_panel = pygame.Rect(WIDTH - 137, 35, 113, 35)
+        clock_panel = pygame.Rect(WIDTH - 137, top_y, 113, 35)
         self._draw_panel(screen, clock_panel)
         time_text = self.small_caps_font.render("7:14 AM", False, (240, 226, 204))
-        screen.blit(time_text, (clock_panel.centerx - time_text.get_width() // 2, 46))
+        screen.blit(time_text, (clock_panel.centerx - time_text.get_width() // 2, top_y + 11))
 
         if not show_message_panel:
             return
-        message_panel = pygame.Rect(WIDTH - 466, HEIGHT - 130, 442, 78)
+        msg_h = 72 if framed else 78
+        msg_y = HEIGHT - 82 if framed else HEIGHT - 130
+        message_panel = pygame.Rect(WIDTH - 466, msg_y, 442, msg_h)
         self._draw_panel(screen, message_panel)
         if self.notice_frames:
             text = self.notice

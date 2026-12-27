@@ -18,6 +18,18 @@ ROOT = Path(__file__).resolve().parents[1]
 MAP_PATH = ROOT / "maps" / "bedroom_candidate_v5.tmx"
 
 
+def _load_v5_scene():
+    orig = Path.with_name
+
+    def patched(self, name):
+        return orig(self, "bedroom_candidate_v5.tmx" if name == "bedroom_candidate_v6.tmx" else name)
+
+    with patch.object(Path, "with_name", patched):
+        scene = Bedroom()
+        scene.start()
+    return scene
+
+
 class BedroomCandidateV5Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -51,9 +63,8 @@ class BedroomCandidateV5Tests(unittest.TestCase):
             image = self.map.load_prop_image(obj)
             self.assertEqual(image.get_size(), (round(obj.width), round(obj.height)), obj.name)
 
-    def test_v5_is_active_scene_with_preserved_spawn_and_boy_mc(self):
-        scene = Bedroom()
-        scene.start()
+    def test_v5_loads_preserved_candidate_with_spawn_and_boy_mc(self):
+        scene = _load_v5_scene()
         self.assertEqual(Path(scene.map.path).resolve(), MAP_PATH.resolve())
         self.assertEqual(scene.player_spawn, (207, 268))
         self.assertEqual(scene.proposed_wake_spawn, (984, 320))
@@ -65,8 +76,7 @@ class BedroomCandidateV5Tests(unittest.TestCase):
         self.assertIsNone(scene._find_nearby_prop())
 
     def test_v5_solids_do_not_overlap_and_block_furniture_surfaces(self):
-        scene = Bedroom()
-        scene.start()
+        scene = _load_v5_scene()
         solids = [p for p in scene.props if p.get("solid")]
         self.assertEqual(len(solids), 16)
         for i in range(len(solids)):
@@ -87,8 +97,7 @@ class BedroomCandidateV5Tests(unittest.TestCase):
             self.assertFalse(self.map.is_walkable(rect), str(rect))
 
     def test_v5_photo_beside_bed_popup_and_smaller_slippers(self):
-        scene = Bedroom()
-        scene.start()
+        scene = _load_v5_scene()
         props = {p["kind"]: p for p in scene.props}
         self.assertGreater(props["picture_frame"]["opaque_rect"].left, props["bed"]["opaque_rect"].right)
         self.assertEqual(props["slippers"]["opaque_rect"].size, (24, 16))
@@ -105,8 +114,7 @@ class BedroomCandidateV5Tests(unittest.TestCase):
         self.assertFalse(scene.painting_open)
 
     def test_v5_split_occlusion_rear_desk_and_no_rug_shadows(self):
-        scene = Bedroom()
-        scene.start()
+        scene = _load_v5_scene()
         props = {p["kind"]: p for p in scene.props}
         self.assertEqual(
             {k: props[k]["occlusion_split_y"] for k in ("bed", "desk", "bookshelf")},

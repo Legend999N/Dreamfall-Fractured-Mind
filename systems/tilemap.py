@@ -185,6 +185,8 @@ class TiledTileMap:
             if destination.colliderect(screen.get_rect()):
                 screen.blit(image, destination.topleft)
         for layer in (self.floor_layer, self.wall_layer):
+            if not getattr(layer, "visible", True):
+                continue
             for col, row, image in layer.tiles():
                 destination = pygame.Rect(
                     col * self.tile_width - int(camera.offset.x),

@@ -168,11 +168,16 @@ class BedroomCandidateV6Tests(unittest.TestCase):
                         q.append((nx, ny))
         self.assertEqual(found, targets)
 
-        # Bed sleep and wake-up
+        # Bed interaction opens dialogue with Get back into bed / Stay up choice
         scene.player.rect.topleft = (712, 224)
         scene.player.pos.update(712, 224)
         scene.player.direction = "right"
         scene.update()
+        scene.update([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_e)])
+        self.assertTrue(scene.dialogue.active)
+        self.assertFalse(scene.sleeping_in_bed)
+        # Fast-forward typing, then confirm default "Get back into bed" choice
+        scene.update([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_e)])
         scene.update([pygame.event.Event(pygame.KEYDOWN, key=pygame.K_e)])
         self.assertTrue(scene.sleeping_in_bed)
         self.assertTrue(scene.handle_escape())

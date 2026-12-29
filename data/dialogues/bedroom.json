@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "nodes": {
+    "window": {
+      "speaker": "",
+      "pages": [
+        { "text": "Pale morning light spills across the floor." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_window", "value": true }
+      ]
+    },
+    "picture_frame": {
+      "speaker": "",
+      "pages": [
+        { "text": "A little picture you don't remember taking." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_picture_frame", "value": true }
+      ]
+    },
+    "mirror": {
+      "speaker": "",
+      "pages": [
+        { "text": "You look more tired than you expected." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_mirror", "value": true }
+      ]
+    },
+    "bed": {
+      "speaker": "",
+      "pages": [
+        { "text": "The sheets are still warm. The alarm says 7:14." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_bed", "value": true }
+      ]
+    },
+    "bed_sleep": {
+      "speaker": "",
+      "pages": [
+        { "text": "The sheets are still warm. The alarm says 7:14." }
+      ],
+      "choices": [
+        {
+          "label": "Get back into bed",
+          "effects": [
+            { "type": "set_flag", "key": "inspected_bed", "value": true },
+            { "type": "sleep_in_bed" }
+          ]
+        },
+        {
+          "label": "Stay up",
+          "effects": [
+            { "type": "set_flag", "key": "inspected_bed", "value": true }
+          ]
+        }
+      ]
+    },
+    "nightstand": {
+      "speaker": "",
+      "pages": [
+        { "text": "A drawer is half open. There is nothing inside." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_nightstand", "value": true }
+      ]
+    },
+    "desk": {
+      "speaker": "",
+      "pages": [
+        { "text": "Your notebook is open beside a quiet computer." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_desk", "value": true }
+      ]
+    },
+    "chair": {
+      "speaker": "",
+      "pages": [
+        { "text": "The chair is slightly out of place." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_chair", "value": true }
+      ]
+    },
+    "bookshelf": {
+      "speaker": "",
+      "pages": [
+        { "text": "A row of familiar titles. One space is empty." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_bookshelf", "value": true }
+      ]
+    },
+    "plant": {
+      "speaker": "",
+      "pages": [
+        { "text": "The leaves turn toward the morning sun." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_plant", "value": true }
+      ]
+    },
+    "wardrobe": {
+      "speaker": "",
+      "pages": [
+        { "text": "The wardrobe door is closed." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_wardrobe", "value": true }
+      ]
+    },
+    "slippers": {
+      "speaker": "",
+      "pages": [
+        { "text": "One slipper is turned toward the bed." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_slippers", "value": true }
+      ]
+    },
+    "alarm_clock": {
+      "speaker": "",
+      "pages": [
+        { "text": "7:14 AM. The alarm never went off." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_alarm_clock", "value": true }
+      ]
+    },
+    "open_notebook": {
+      "speaker": "",
+      "pages": [
+        { "text": "The last page is blank except for your name." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_open_notebook", "value": true }
+      ]
+    },
+    "lamp": {
+      "speaker": "",
+      "pages": [
+        { "text": "The bedside lamp is still warm to the touch." }
+      ],
+      "effects": [
+        { "type": "set_flag", "key": "inspected_lamp", "value": true }
+      ]
+    },
+    "nothing": {
+      "speaker": "",
+      "pages": [
+        { "text": "Nothing nearby catches your attention." }
+      ]
+    }
+  }
+}

@@ -6,18 +6,25 @@ import pygame
 from entities.player import Player
 from settings import HEIGHT, INTERACTION_KEY, WIDTH
 from systems.camera import Camera
+from systems.dialogue import DialogueBox, load_dialogue_file
+from systems.game_state import GameState
 from systems.scene import Scene
 from systems.tilemap import TileMap, TiledTileMap
 
 
 ART = Path(__file__).resolve().parents[1] / "assets" / "bedroom"
+DIALOGUE_FILE = Path(__file__).resolve().parents[1] / "data" / "dialogues" / "bedroom.json"
 
 
 class Bedroom(Scene):
     USE_PYTHON_FALLBACK = False
     PARTIAL_OCCLUSION_PROPS = {"bed", "desk", "bookshelf"}
 
+    def __init__(self, game_state=None):
+        self.game_state = game_state if game_state is not None else GameState()
+
     def start(self):
+        self.dialogue_bank = load_dialogue_file(DIALOGUE_FILE) if DIALOGUE_FILE.is_file() else None
         if self.USE_PYTHON_FALLBACK:
             self._load_python_fallback()
             self.player_spawn = (207, 268)
@@ -73,6 +80,11 @@ class Bedroom(Scene):
         self.notice_frames = 240
         self.font = pygame.font.Font(None, 23)
         self.small_caps_font = pygame.font.Font(None, 17)
+        self.dialogue = (
+            DialogueBox(self.dialogue_bank, state=self.game_state)
+            if self.dialogue_bank is not None
+            else None
+        )
 
     def _load_python_fallback(self):
         """Build the original Python-authored room for fallback/reference use."""
@@ -174,9 +186,14 @@ class Bedroom(Scene):
                 }
             self.props.append(prop)
 
-    @staticmethod
-    def _existing_interaction_messages():
-        """Reuse the established bedroom interaction text for candidate props."""
+    def _existing_interaction_messages(self):
+        """Prefer data/dialogues/bedroom.json; fall back to legacy bedroom.tmx if absent."""
+        if getattr(self, "dialogue_bank", None) is not None:
+            return {
+                node_id: self.dialogue_bank.primary_text(node_id)
+                for node_id in self.dialogue_bank.nodes
+                if node_id not in {"bed_sleep", "nothing"}
+            }
         legacy_map = Path(__file__).resolve().with_name("bedroom.tmx")
         root = ET.parse(legacy_map).getroot()
         prop_group = next(
@@ -345,10 +362,25 @@ class Bedroom(Scene):
         if self.painting_open:
             self.painting_open = False
             return True
+        if self.dialogue and self.dialogue.handle_escape():
+            return True
         if self.sleeping_in_bed:
             self._wake_from_bed()
             return True
         return False
+
+    def _run_dialogue_actions(self, actions):
+        for action in actions:
+            atype = action.get("type")
+            if atype == "sleep_in_bed" and self.bed_overlay is not None:
+                self.pre_sleep_pos = self.player.rect.topleft
+                self.sleeping_in_bed = True
+                self.notice = "You slip under the covers. (E or move to get up)"
+                self.notice_frames = 260
+            elif atype == "open_popup" and action.get("target") == "picture_frame":
+                self.painting_open = True
+                self.notice = self.painting_message
+                self.notice_frames = 260
 
     def _wake_from_bed(self):
         self.sleeping_in_bed = False
@@ -367,6 +399,11 @@ class Bedroom(Scene):
                 for event in events
             ):
                 self.painting_open = False
+            return
+
+        if self.dialogue and self.dialogue.active:
+            actions = self.dialogue.update(events)
+            self._run_dialogue_actions(actions)
             return
 
         if self.sleeping_in_bed:
@@ -392,16 +429,27 @@ class Bedroom(Scene):
         for event in events:
             if event.type == pygame.KEYDOWN and event.key == INTERACTION_KEY:
                 if self.nearby and self.nearby["kind"] == "picture_frame":
+                    self.game_state.set_flag("inspected_picture_frame", True)
                     self.painting_open = True
                     self.notice = self.painting_message
                     self.notice_frames = 260
-                elif self.nearby and self.nearby["kind"] == "bed" and self.bed_overlay is not None:
-                    self.pre_sleep_pos = self.player.rect.topleft
-                    self.sleeping_in_bed = True
-                    self.notice = "You slip under the covers. (E or move to get up)"
+                elif self.nearby and self.dialogue and self.dialogue_bank:
+                    kind = self.nearby["kind"]
+                    node_id = "bed_sleep" if (kind == "bed" and self.bed_overlay is not None) else kind
+                    self.notice = self.nearby["message"] or ""
+                    self.notice_frames = 260
+                    if self.dialogue_bank.has_node(node_id):
+                        actions = self.dialogue.start(node_id)
+                        self._run_dialogue_actions(actions)
+                elif self.nearby:
+                    self.notice = self.nearby["message"]
                     self.notice_frames = 260
                 else:
-                    self.notice = self.nearby["message"] if self.nearby else "Nothing nearby catches your attention."
+                    self.notice = (
+                        self.dialogue_bank.primary_text("nothing")
+                        if self.dialogue_bank and self.dialogue_bank.has_node("nothing")
+                        else "Nothing nearby catches your attention."
+                    )
                     self.notice_frames = 260
 
     def draw(self, screen):
@@ -465,7 +513,10 @@ class Bedroom(Scene):
             if prop["layer"] == "detail":
                 self._draw_prop(screen, prop)
 
-        self._draw_hud(screen, show_message_panel=not self.painting_open)
+        dialogue_open = bool(self.dialogue and self.dialogue.active)
+        self._draw_hud(screen, show_message_panel=not (self.painting_open or dialogue_open))
+        if dialogue_open:
+            self.dialogue.draw(screen)
         if self.painting_open:
             self._draw_painting_window(screen)
 
